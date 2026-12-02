@@ -11007,7 +11007,7 @@ export default function ClientPortalPage() {
                   <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50/50 px-4 py-3">
                     <FolderOpen className="h-4 w-4 text-slate-600" />
                     <h3 className="text-sm font-semibold text-slate-900">
-                      Project Details:
+                      Project:
                     </h3>
                   </div>
                   <div className="space-y-2 px-4 py-3 text-[13px]">
@@ -11237,7 +11237,7 @@ export default function ClientPortalPage() {
             {projectRequest && (
               <div className="space-y-2 rounded-lg border border-green-200 bg-gradient-to-r from-green-50 to-emerald-50 p-4">
                 <p className="mb-2 text-sm font-semibold text-green-900">
-                  Project Details:
+                  Project:
                 </p>
                 <div className="space-y-1 text-xs text-green-800">
                   <div>

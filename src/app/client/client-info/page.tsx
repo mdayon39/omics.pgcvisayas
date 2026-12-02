@@ -6166,47 +6166,51 @@ export default function ClientPortalPage() {
                           role="button"
                           aria-expanded={isProjectInfoExpanded}
                         >
-                          <div className="flex items-center gap-2 min-w-0">
-                            <div
+                          <div className="flex min-w-0 flex-col">
+                            <h2
                               className={cn(
-                                "rounded-lg bg-[#166FB5]/10 p-1.5",
-                                isReferenceSidebarClient && "hidden",
+                                "truncate text-sm font-bold leading-tight text-slate-800",
                               )}
                             >
-                              <FolderOpen className="h-4 w-4 text-[#166FB5]" />
-                            </div>
-                            <div className="flex min-w-0 flex-col">
-                              <h2
+                              Project
+                            </h2>
+                            <div className="flex min-w-0 items-center gap-2.5">
+                              <div
                                 className={cn(
-                                  "truncate text-sm font-bold leading-tight text-slate-800",
+                                  "flex-shrink-0 rounded-lg bg-[#166FB5]/10 p-1.5",
+                                  isReferenceSidebarClient &&
+                                    "rounded-full bg-blue-100",
                                 )}
                               >
-                                Project
-                              </h2>
-                              {projectDetails.title && (
-                                <span
-                                  className={cn(
-                                    "truncate text-sm font-semibold text-slate-800",
-                                    isReferenceSidebarClient && "text-[11px]",
-                                  )}
-                                >
-                                  {projectDetails.title}
-                                </span>
-                              )}
-                              {projectDetails.pid &&
-                                projectDetails.status !== "Draft" &&
-                                projectDetails.status !==
-                                  "Pending Approval" && (
+                                <FolderOpen className="h-4 w-4 text-[#166FB5]" />
+                              </div>
+                              <div className="flex min-w-0 flex-col">
+                                {projectDetails.title && (
                                   <span
                                     className={cn(
-                                      "text-[11px] font-mono text-[#166FB5]/70 bg-blue-50/50 px-1.5 rounded border border-blue-100/30 w-fit",
+                                      "truncate text-sm font-semibold text-slate-800",
                                       isReferenceSidebarClient &&
-                                        "border-0 bg-transparent px-0 text-[10px] text-slate-700",
+                                        "text-[11px]",
                                     )}
                                   >
-                                    Project ID: {projectDetails.pid}
+                                    {projectDetails.title}
                                   </span>
                                 )}
+                                {projectDetails.pid &&
+                                  projectDetails.status !== "Draft" &&
+                                  projectDetails.status !==
+                                    "Pending Approval" && (
+                                    <span
+                                      className={cn(
+                                        "text-[11px] font-mono text-[#166FB5]/70 bg-blue-50/50 px-1.5 rounded border border-blue-100/30 w-fit",
+                                        isReferenceSidebarClient &&
+                                          "border-0 bg-transparent px-0 text-[10px] text-slate-700",
+                                      )}
+                                    >
+                                      Project ID: {projectDetails.pid}
+                                    </span>
+                                  )}
+                              </div>
                             </div>
                           </div>
                           <div className="flex items-center gap-1">

@@ -6650,61 +6650,53 @@ export default function ClientPortalPage() {
                       members.some((m) => m.isDraft && !m.isPrimary)) && (
                       <div
                         className={cn(
-                          "rounded-2xl border border-slate-100 bg-white p-4 shadow-sm",
-                          isReferenceSidebarClient &&
-                            "rounded-xl border-slate-200 p-3",
+                          "flex flex-col items-start justify-between gap-4 pt-1 sm:flex-row sm:items-center",
+                          isReferenceSidebarClient && "gap-2",
                         )}
                       >
                         <div
                           className={cn(
-                            "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4",
-                            isReferenceSidebarClient && "gap-2",
+                            "text-sm text-slate-500",
+                            isReferenceSidebarClient && "text-[9px]",
                           )}
                         >
-                          <div
+                          {members.some((m) => !m.isSubmitted) ? (
+                            isReferenceSidebarClient ? null : (
+                              <span className="flex items-center gap-1.5 font-semibold text-[#B9273A]">
+                                <AlertCircle className="h-4 w-4" />
+                                Complete and save all member details to
+                                proceed
+                              </span>
+                            )
+                          ) : projectDetails?.isDraft ? null : (
+                            "Submit your team members for admin review"
+                          )}
+                        </div>
+                        <Button
+                          onClick={handleFinalSubmit}
+                          disabled={isSubmitForApprovalDisabled}
+                          className={cn(
+                            "h-12 px-8 bg-gradient-to-r from-[#166FB5] to-[#4038AF] hover:from-[#166FB5]/90 hover:to-[#4038AF]/90 text-white font-bold shadow-xl hover:shadow-2xl disabled:opacity-50 whitespace-nowrap",
+                            isReferenceSidebarClient &&
+                              "h-8 px-3 text-[9px] font-medium shadow-none disabled:bg-slate-200 disabled:text-slate-500 disabled:opacity-100",
+                            isReferenceSidebarClient &&
+                              isSubmitForApprovalDisabled &&
+                              "disabled:h-9 disabled:border disabled:border-slate-300 disabled:px-4 disabled:text-xs disabled:font-medium disabled:bg-none disabled:bg-slate-200 disabled:text-slate-600 disabled:shadow-none disabled:opacity-100 disabled:hover:bg-none disabled:hover:bg-slate-200",
+                          )}
+                        >
+                          <Send
                             className={cn(
-                              "text-sm text-slate-500",
-                              isReferenceSidebarClient && "text-[9px]",
-                            )}
-                          >
-                            {members.some((m) => !m.isSubmitted) ? (
-                              isReferenceSidebarClient ? null : (
-                                <span className="flex items-center gap-1.5 font-semibold text-[#B9273A]">
-                                  <AlertCircle className="h-4 w-4" />
-                                  Complete and save all member details to
-                                  proceed
-                                </span>
-                              )
-                            ) : projectDetails?.isDraft ? null : (
-                              "Submit your team members for admin review"
-                            )}
-                          </div>
-                          <Button
-                            onClick={handleFinalSubmit}
-                            disabled={isSubmitForApprovalDisabled}
-                            className={cn(
-                              "h-12 px-8 bg-gradient-to-r from-[#166FB5] to-[#4038AF] hover:from-[#166FB5]/90 hover:to-[#4038AF]/90 text-white font-bold shadow-xl hover:shadow-2xl disabled:opacity-50 whitespace-nowrap",
-                              isReferenceSidebarClient &&
-                                "h-8 px-3 text-[9px] font-medium shadow-none disabled:bg-slate-200 disabled:text-slate-500 disabled:opacity-100",
+                              "h-5 w-5 mr-2",
+                              isReferenceSidebarClient && "mr-1 h-3 w-3",
                               isReferenceSidebarClient &&
                                 isSubmitForApprovalDisabled &&
-                                "disabled:h-9 disabled:border disabled:border-slate-300 disabled:px-4 disabled:text-xs disabled:font-medium disabled:bg-none disabled:bg-slate-200 disabled:text-slate-600 disabled:shadow-none disabled:opacity-100 disabled:hover:bg-none disabled:hover:bg-slate-200",
+                                "disabled:mr-1.5 disabled:h-3.5 disabled:w-3.5",
                             )}
-                          >
-                            <Send
-                              className={cn(
-                                "h-5 w-5 mr-2",
-                                isReferenceSidebarClient && "mr-1 h-3 w-3",
-                                isReferenceSidebarClient &&
-                                  isSubmitForApprovalDisabled &&
-                                  "disabled:mr-1.5 disabled:h-3.5 disabled:w-3.5",
-                              )}
-                            />
-                            {projectDetails?.isDraft
-                              ? "Submit Project & Team for Approval"
-                              : "Submit Team Members for Approval"}
-                          </Button>
-                        </div>
+                          />
+                          {projectDetails?.isDraft
+                            ? "Submit Project & Team for Approval"
+                            : "Submit Team Members for Approval"}
+                        </Button>
                       </div>
                     )}
 

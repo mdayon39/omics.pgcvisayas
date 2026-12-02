@@ -11024,6 +11024,17 @@ export default function ClientPortalPage() {
                       </span>
                     </div>
                     <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-3">
+                      <span className="text-slate-500">Start Date:</span>
+                      <span className="break-words text-slate-900">
+                        {projectRequest.startDate?.toDate
+                          ? format(
+                              projectRequest.startDate.toDate(),
+                              "MMM d, yyyy",
+                            )
+                          : "—"}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-3">
                       <span className="text-slate-500">
                         Sending Institution:
                       </span>
@@ -11070,6 +11081,36 @@ export default function ClientPortalPage() {
                         {primaryMember.formData.affiliation || "—"}
                       </span>
                     </div>
+                    <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-3">
+                      <span className="text-slate-500">Designation:</span>
+                      <span className="break-words text-slate-900">
+                        {primaryMember.formData.designation || "—"}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-3">
+                      <span className="text-slate-500">Mobile:</span>
+                      <span className="break-words text-slate-900">
+                        {primaryMember.formData.phoneNumber || "—"}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-3">
+                      <span className="text-slate-500">Sex:</span>
+                      <span className="break-words text-slate-900">
+                        {primaryMember.formData.sex === "M"
+                          ? "Male"
+                          : primaryMember.formData.sex === "F"
+                            ? "Female"
+                            : primaryMember.formData.sex || "—"}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-3">
+                      <span className="text-slate-500">
+                        Affiliation Address:
+                      </span>
+                      <span className="break-words text-slate-900">
+                        {primaryMember.formData.affiliationAddress || "—"}
+                      </span>
+                    </div>
                   </div>
                 </section>
               )}
@@ -11106,6 +11147,38 @@ export default function ClientPortalPage() {
                             <span className="text-slate-500">Affiliation:</span>
                             <span className="break-words text-slate-900">
                               {member.formData.affiliation || "—"}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-3">
+                            <span className="text-slate-500">
+                              Designation:
+                            </span>
+                            <span className="break-words text-slate-900">
+                              {member.formData.designation || "—"}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-3">
+                            <span className="text-slate-500">Mobile:</span>
+                            <span className="break-words text-slate-900">
+                              {member.formData.phoneNumber || "—"}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-3">
+                            <span className="text-slate-500">Sex:</span>
+                            <span className="break-words text-slate-900">
+                              {member.formData.sex === "M"
+                                ? "Male"
+                                : member.formData.sex === "F"
+                                  ? "Female"
+                                  : member.formData.sex || "—"}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-[150px_minmax(0,1fr)] gap-3">
+                            <span className="text-slate-500">
+                              Affiliation Address:
+                            </span>
+                            <span className="break-words text-slate-900">
+                              {member.formData.affiliationAddress || "—"}
                             </span>
                           </div>
                         </div>
@@ -11168,18 +11241,27 @@ export default function ClientPortalPage() {
                 </p>
                 <div className="space-y-1 text-xs text-blue-800">
                   <div>
-                    <strong>Title:</strong> {projectRequest.title}
+                    <strong>Title:</strong> {projectRequest.title || "—"}
                   </div>
                   <div>
-                    <strong>Lead:</strong> {projectRequest.projectLead}
+                    <strong>Lead:</strong> {projectRequest.projectLead || "—"}
+                  </div>
+                  <div>
+                    <strong>Start Date:</strong>{" "}
+                    {projectRequest.startDate?.toDate
+                      ? format(
+                          projectRequest.startDate.toDate(),
+                          "MMM d, yyyy",
+                        )
+                      : "—"}
                   </div>
                   <div>
                     <strong>Sending Institution:</strong>{" "}
-                    {projectRequest.sendingInstitution}
+                    {projectRequest.sendingInstitution || "—"}
                   </div>
                   <div>
                     <strong>Funding Institution:</strong>{" "}
-                    {projectRequest.fundingInstitution}
+                    {projectRequest.fundingInstitution || "—"}
                   </div>
                 </div>
               </div>
@@ -11191,14 +11273,36 @@ export default function ClientPortalPage() {
                 </p>
                 <div className="space-y-1 text-xs text-green-800">
                   <div>
-                    <strong>Name:</strong> {primaryMember.formData.name}
+                    <strong>Name:</strong>{" "}
+                    {primaryMember.formData.name || "—"}
                   </div>
                   <div>
-                    <strong>Email:</strong> {primaryMember.formData.email}
+                    <strong>Email:</strong>{" "}
+                    {primaryMember.formData.email || "—"}
                   </div>
                   <div>
                     <strong>Affiliation:</strong>{" "}
-                    {primaryMember.formData.affiliation}
+                    {primaryMember.formData.affiliation || "—"}
+                  </div>
+                  <div>
+                    <strong>Designation:</strong>{" "}
+                    {primaryMember.formData.designation || "—"}
+                  </div>
+                  <div>
+                    <strong>Mobile:</strong>{" "}
+                    {primaryMember.formData.phoneNumber || "—"}
+                  </div>
+                  <div>
+                    <strong>Sex:</strong>{" "}
+                    {primaryMember.formData.sex === "M"
+                      ? "Male"
+                      : primaryMember.formData.sex === "F"
+                        ? "Female"
+                        : primaryMember.formData.sex || "—"}
+                  </div>
+                  <div>
+                    <strong>Affiliation Address:</strong>{" "}
+                    {primaryMember.formData.affiliationAddress || "—"}
                   </div>
                 </div>
               </div>
@@ -11230,6 +11334,30 @@ export default function ClientPortalPage() {
                             Affiliation:
                           </strong>{" "}
                           {member.formData.affiliation || "—"}
+                        </div>
+                        <div>
+                          <strong className="text-slate-900">
+                            Designation:
+                          </strong>{" "}
+                          {member.formData.designation || "—"}
+                        </div>
+                        <div>
+                          <strong className="text-slate-900">Mobile:</strong>{" "}
+                          {member.formData.phoneNumber || "—"}
+                        </div>
+                        <div>
+                          <strong className="text-slate-900">Sex:</strong>{" "}
+                          {member.formData.sex === "M"
+                            ? "Male"
+                            : member.formData.sex === "F"
+                              ? "Female"
+                              : member.formData.sex || "—"}
+                        </div>
+                        <div>
+                          <strong className="text-slate-900">
+                            Affiliation Address:
+                          </strong>{" "}
+                          {member.formData.affiliationAddress || "—"}
                         </div>
                       </div>
                     ))}

@@ -6082,14 +6082,15 @@ export default function ClientPortalPage() {
                         className={cn(
                           "border border-slate-100 rounded-2xl bg-white shadow-sm overflow-hidden",
                           isReferenceSidebarClient &&
-                            "rounded-xl border-slate-200 shadow-none",
+                            "rounded-xl border-slate-200 shadow-sm",
                         )}
                       >
                         {/* Header row — use a div to allow an Edit button alongside the toggle */}
                         <div
                           className={cn(
                             "flex items-center justify-between px-4 py-3 hover:bg-slate-50 transition-colors cursor-pointer select-none",
-                            isReferenceSidebarClient && "px-4 py-3",
+                            isReferenceSidebarClient &&
+                              "border-b border-slate-100 px-4 py-3",
                           )}
                           onClick={() =>
                             setIsProjectInfoExpanded((prev) => !prev)
@@ -6098,27 +6099,22 @@ export default function ClientPortalPage() {
                           aria-expanded={isProjectInfoExpanded}
                         >
                           <div className="flex items-center gap-2 min-w-0">
-                            <FolderOpen
+                            <div
                               className={cn(
-                                "h-4 w-4 text-blue-600 flex-shrink-0",
-                                isReferenceSidebarClient &&
-                                  "h-4 w-4 text-slate-600",
+                                "rounded-lg bg-[#166FB5]/10 p-1.5",
+                                isReferenceSidebarClient && "hidden",
                               )}
-                            />
-                            <div className="flex flex-col min-w-0">
-                              {isReferenceSidebarClient && (
-                                <span className="text-[8px] font-medium uppercase tracking-wide text-slate-500">
-                                  Project
-                                </span>
-                              )}
-                              <span
+                            >
+                              <FolderOpen className="h-4 w-4 text-[#166FB5]" />
+                            </div>
+                            <div className="flex min-w-0 flex-col">
+                              <h2
                                 className={cn(
-                                  "text-sm font-semibold text-slate-800 truncate",
-                                  isReferenceSidebarClient && "text-xs",
+                                  "truncate text-sm font-bold leading-tight text-slate-800",
                                 )}
                               >
                                 {projectDetails.title || "Project Information"}
-                              </span>
+                              </h2>
                               {projectDetails.pid &&
                                 projectDetails.status !== "Draft" &&
                                 projectDetails.status !==
@@ -6164,7 +6160,8 @@ export default function ClientPortalPage() {
                           <div
                             className={cn(
                               "px-4 pb-4 pt-3 border-t border-slate-100",
-                              isReferenceSidebarClient && "px-5 pb-5 pt-4",
+                              isReferenceSidebarClient &&
+                                "border-t-0 px-5 pb-5 pt-4",
                             )}
                           >
                             {isProjectInfoEditing ? (

@@ -10500,7 +10500,7 @@ export default function ClientPortalPage() {
             if (!open) handleCancelConfirm();
           }}
         >
-          <DialogContent className="max-h-[90vh] max-w-xl gap-0 overflow-y-auto rounded-xl border-slate-200 bg-white p-0 shadow-2xl">
+          <DialogContent className="max-h-[90vh] max-w-lg gap-0 overflow-y-auto rounded-xl border-slate-200 bg-white p-0 shadow-2xl">
             <div className="px-5 pb-4 pt-5">
               <DialogHeader className="flex-row items-start gap-3 space-y-0 pr-8 text-left">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#166FB5]">
@@ -10508,11 +10508,10 @@ export default function ClientPortalPage() {
                 </div>
                 <div className="min-w-0 space-y-1">
                   <DialogTitle className="text-lg font-bold text-slate-900">
-                    Confirm Member Information
+                    Confirm your information
                   </DialogTitle>
                   <DialogDescription className="text-sm leading-5 text-slate-600">
-                    Review the details below carefully. Once confirmed, the form
-                    will be locked and can no longer be edited directly.
+                    Check that your details are correct.
                   </DialogDescription>
                 </div>
               </DialogHeader>
@@ -10550,18 +10549,15 @@ export default function ClientPortalPage() {
                         </div>
                         {member.isPrimary && (
                           <Badge className="shrink-0 border-blue-200 bg-blue-50 px-2 py-1 text-[10px] font-semibold text-blue-700 hover:bg-blue-50">
-                            Primary Contact
+                            Primary contact
                           </Badge>
                         )}
                       </div>
 
                       <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-slate-200 text-sm">
-                        <div className="border-b border-r border-slate-200 px-4 py-3">
-                          <div className="mb-1 flex items-center gap-1.5 text-slate-500">
-                            <Building2 className="h-3.5 w-3.5" />
-                            <span className="text-[10px] font-semibold uppercase tracking-wide">
-                              Affiliation
-                            </span>
+                        <div className="border-b border-r border-slate-200 px-3 py-2.5">
+                          <div className="mb-1 text-[11px] text-slate-500">
+                            Affiliation
                           </div>
                           <p
                             className="break-words text-xs font-medium text-slate-800 sm:text-sm"
@@ -10570,12 +10566,9 @@ export default function ClientPortalPage() {
                             {member.formData.affiliation || "—"}
                           </p>
                         </div>
-                        <div className="border-b border-slate-200 px-4 py-3">
-                          <div className="mb-1 flex items-center gap-1.5 text-slate-500">
-                            <Briefcase className="h-3.5 w-3.5" />
-                            <span className="text-[10px] font-semibold uppercase tracking-wide">
-                              Designation
-                            </span>
+                        <div className="border-b border-slate-200 px-3 py-2.5">
+                          <div className="mb-1 text-[11px] text-slate-500">
+                            Designation
                           </div>
                           <p
                             className="break-words text-xs font-medium text-slate-800 sm:text-sm"
@@ -10584,23 +10577,17 @@ export default function ClientPortalPage() {
                             {member.formData.designation || "—"}
                           </p>
                         </div>
-                        <div className="border-b border-r border-slate-200 px-4 py-3">
-                          <div className="mb-1 flex items-center gap-1.5 text-slate-500">
-                            <Smartphone className="h-3.5 w-3.5" />
-                            <span className="text-[10px] font-semibold uppercase tracking-wide">
-                              Mobile
-                            </span>
+                        <div className="border-b border-r border-slate-200 px-3 py-2.5">
+                          <div className="mb-1 text-[11px] text-slate-500">
+                            Mobile
                           </div>
                           <p className="break-words font-mono text-xs font-medium text-slate-800 sm:text-sm">
                             {member.formData.phoneNumber || "—"}
                           </p>
                         </div>
-                        <div className="border-b border-slate-200 px-4 py-3">
-                          <div className="mb-1 flex items-center gap-1.5 text-slate-500">
-                            <User className="h-3.5 w-3.5" />
-                            <span className="text-[10px] font-semibold uppercase tracking-wide">
-                              Sex
-                            </span>
+                        <div className="border-b border-slate-200 px-3 py-2.5">
+                          <div className="mb-1 text-[11px] text-slate-500">
+                            Sex
                           </div>
                           <p className="text-xs font-medium text-slate-800 sm:text-sm">
                             {member.formData.sex === "M"
@@ -10610,12 +10597,9 @@ export default function ClientPortalPage() {
                                 : member.formData.sex || "—"}
                           </p>
                         </div>
-                        <div className="col-span-2 px-4 py-3">
-                          <div className="mb-1 flex items-center gap-1.5 text-slate-500">
-                            <MapPin className="h-3.5 w-3.5" />
-                            <span className="text-[10px] font-semibold uppercase tracking-wide">
-                              Affiliation Address
-                            </span>
+                        <div className="col-span-2 px-3 py-2.5">
+                          <div className="mb-1 text-[11px] text-slate-500">
+                            Affiliation address
                           </div>
                           <p
                             className="break-words text-xs font-medium text-slate-800 sm:text-sm"
@@ -10626,7 +10610,7 @@ export default function ClientPortalPage() {
                         </div>
                       </div>
 
-                      <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3">
+                      <div className="flex items-start gap-2.5 rounded-lg border border-amber-500 bg-amber-200/80 px-3.5 py-3">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
@@ -10642,21 +10626,12 @@ export default function ClientPortalPage() {
                           <line x1="12" y1="17" x2="12.01" y2="17" />
                         </svg>
                         <div className="space-y-1">
-                          <p className="text-xs font-semibold leading-snug text-amber-800">
-                            This action will lock the form.
+                          <p className="text-xs font-semibold leading-snug text-amber-900">
+                            This will lock your form.
                           </p>
                           <p className="text-xs leading-snug text-amber-700">
-                            Once confirmed, all fields will be read-only and
-                            cannot be edited. If you&apos;re not yet sure, click{" "}
-                            <span className="font-semibold">
-                              &quot;Not Yet — Go Back&quot;
-                            </span>{" "}
-                            and use the{" "}
-                            <span className="font-semibold">
-                              &quot;Save Draft&quot;
-                            </span>{" "}
-                            button instead to save your progress without
-                            locking.
+                            You can&apos;t edit it after confirming, but you can
+                            still add more members.
                           </p>
                         </div>
                       </div>
@@ -10672,7 +10647,7 @@ export default function ClientPortalPage() {
                 disabled={submitting}
                 className="border-slate-300 bg-white text-slate-700"
               >
-                Not Yet — Go Back
+                Go back
               </Button>
               <Button
                 onClick={handleConfirmSave}
@@ -10680,7 +10655,7 @@ export default function ClientPortalPage() {
                 className="bg-[#166FB5] font-semibold text-white hover:bg-[#125e99]"
               >
                 <Lock className="mr-2 h-4 w-4" />
-                {submitting ? "Saving..." : "Yes, Confirm & Lock"}
+                {submitting ? "Saving..." : "Confirm and lock"}
               </Button>
             </div>
           </DialogContent>
@@ -10691,10 +10666,10 @@ export default function ClientPortalPage() {
           onConfirm={handleConfirmSave}
           onCancel={handleCancelConfirm}
           loading={submitting}
-          title="Confirm Member Information"
-          description="Review the details below carefully. Once confirmed, the form will be locked and can no longer be edited directly."
-          confirmLabel="Yes, Confirm & Lock"
-          cancelLabel="Not Yet — Go Back"
+          title="Confirm your information"
+          description="Check that your details are correct."
+          confirmLabel="Confirm and lock"
+          cancelLabel="Go back"
           className="max-w-2xl"
         >
           {pendingMemberId &&
@@ -10721,7 +10696,7 @@ export default function ClientPortalPage() {
                       </div>
                       {member.isPrimary && (
                         <Badge className="h-auto self-start border-blue-200 bg-blue-100 px-2 py-0.5 text-[10px] text-blue-700 hover:bg-blue-100 sm:self-center">
-                          Primary Contact
+                          Primary contact
                         </Badge>
                       )}
                     </div>

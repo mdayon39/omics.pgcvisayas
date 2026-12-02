@@ -617,6 +617,7 @@ export default function ClientPortalPage() {
     return localStorage.getItem("activeDocPanel");
   });
   const autoOpenedSampleFormProjectsRef = useRef(new Set<string>());
+  const autoOpenedUploadedSampleFormProjectsRef = useRef(new Set<string>());
   const autoOpenedChargeSlipStatesRef = useRef(new Set<string>());
   const autoOpenedServiceReportProjectsRef = useRef(new Set<string>());
 
@@ -4099,6 +4100,37 @@ export default function ClientPortalPage() {
     void loadProjectDocuments(projectWithAvailableReport);
   }, [
     hasUploadedServiceReport,
+    loadProjectDocuments,
+    projects,
+    workflowProjectPid,
+  ]);
+
+  useEffect(() => {
+    if (
+      !isReferenceSidebarClient ||
+      !workflowProjectPid ||
+      !hasUploadedSampleSubmission ||
+      hasUploadedServiceReport ||
+      autoOpenedUploadedSampleFormProjectsRef.current.has(workflowProjectPid)
+    ) {
+      return;
+    }
+
+    const projectWithUploadedSampleForm = projects.find(
+      (project) => project.pid === workflowProjectPid,
+    );
+    if (!projectWithUploadedSampleForm) return;
+
+    autoOpenedUploadedSampleFormProjectsRef.current.add(workflowProjectPid);
+    setSelectedProjectPid(workflowProjectPid);
+    setProjectDetails(projectWithUploadedSampleForm);
+    setExpandedProjectDocs(new Set([workflowProjectPid]));
+    setActiveDocPanel(`${workflowProjectPid}:sampleForm`);
+    void loadProjectDocuments(projectWithUploadedSampleForm);
+  }, [
+    hasUploadedSampleSubmission,
+    hasUploadedServiceReport,
+    isReferenceSidebarClient,
     loadProjectDocuments,
     projects,
     workflowProjectPid,

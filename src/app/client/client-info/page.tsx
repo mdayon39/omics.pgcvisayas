@@ -10837,9 +10837,8 @@ export default function ClientPortalPage() {
                         This will remove{" "}
                         <strong>{member.formData.name || "this member"}</strong>{" "}
                         from the current list.
-                        {member.isDraft
-                          ? " Since this is a draft, the data will be permanently deleted."
-                          : " If this member has already been submitted, this request will need approval."}
+                        {!member.isDraft &&
+                          " If this member has already been submitted, this request will need approval."}
                       </p>
                     </div>
 
@@ -10909,9 +10908,8 @@ export default function ClientPortalPage() {
                       This will remove{" "}
                       <strong>{member.formData.name || "this member"}</strong>{" "}
                       from the current list.
-                      {member.isDraft
-                        ? " Since this is a draft, the data will be permanently deleted."
-                        : " If this member has already been submitted, this request will need approval."}
+                      {!member.isDraft &&
+                        " If this member has already been submitted, this request will need approval."}
                     </p>
                   </div>
                 </div>

@@ -6137,209 +6137,6 @@ export default function ClientPortalPage() {
                         </CardContent>
                       </Card>
                     )}
-                  {shouldShowProjectAndMemberDetails && (
-                    <div
-                      className={cn(
-                        "space-y-2",
-                        isReferenceSidebarClient &&
-                          "-mx-4 space-y-3 rounded-xl border border-slate-200 bg-white px-4 py-4 shadow-sm",
-                      )}
-                    >
-                      {/* Section header */}
-                      <div
-                        className={cn(
-                          "flex items-center justify-between gap-2 flex-wrap",
-                          isReferenceSidebarClient &&
-                            "border-b border-slate-100 pb-3",
-                        )}
-                      >
-                        <div className="flex items-center gap-3">
-                          <div
-                            className={cn(
-                              "p-1.5 bg-[#166FB5]/10 rounded-lg",
-                              isReferenceSidebarClient && "hidden",
-                            )}
-                          >
-                            <Users className="h-4 w-4 text-[#166FB5]" />
-                          </div>
-                          <div>
-                            <h2 className="text-sm font-bold text-slate-800 leading-tight">
-                              Team Members
-                            </h2>
-                            <p
-                              className={cn(
-                                "text-[10px] text-slate-400 uppercase tracking-wider font-semibold",
-                                isReferenceSidebarClient &&
-                                  "mt-1 flex items-center gap-2 text-[9px] font-normal normal-case tracking-normal text-slate-600",
-                              )}
-                            >
-                              {isReferenceSidebarClient ? (
-                                <span>
-                                  {savedMemberCount} of {members.length} saved
-                                </span>
-                              ) : (
-                                <>
-                                  <strong>{savedMemberCount}</strong> /{" "}
-                                  <strong>{members.length}</strong> Saved
-                                </>
-                              )}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          {/* Add Member button (for all projects) */}
-                          <Button
-                            onClick={handleAddMember}
-                            variant="outline"
-                            size="sm"
-                            disabled={
-                              projectDetails?.status === "Completed" ||
-                              approvalStatus === "pending" ||
-                              projectDetails?.status === "Pending Approval"
-                            }
-                            className={cn(
-                              "border-[#166FB5] text-[#166FB5] hover:bg-[#166FB5] hover:text-white disabled:opacity-50",
-                              isReferenceSidebarClient &&
-                                "h-8 rounded-lg px-3 text-[10px] hover:bg-[#166FB5] hover:text-white",
-                            )}
-                          >
-                            <Plus className="h-4 w-4 mr-1" />
-                            New Member
-                          </Button>
-                        </div>
-                      </div>
-
-                    {/* Primary member */}
-                    {primaryMember && (
-                      <div className="space-y-1.5">
-                        {!isReferenceSidebarClient && (
-                          <h3 className="px-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                            Primary Member
-                          </h3>
-                        )}
-                        {renderMemberCard(primaryMember)}
-                      </div>
-                    )}
-
-                    {/* Other members */}
-                    {otherMembers.length > 0 && (
-                      <div className="space-y-1.5">
-                        <h3
-                          className={cn(
-                            "px-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400",
-                            isReferenceSidebarClient &&
-                              "text-[11px] normal-case tracking-normal text-slate-800",
-                          )}
-                        >
-                          Other Members ({otherMembers.length})
-                        </h3>
-                        <div className="space-y-1.5">
-                          {otherMembers.map((member) =>
-                            renderMemberCard(member),
-                          )}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* ── Approval Banners (REMOVED) ────────────────────── */}
-
-                    {approvalStatus === "rejected" && (
-                      <div className="bg-gradient-to-r from-red-50 to-rose-50 border border-red-200 rounded-xl p-5">
-                        <div className="flex items-center gap-3">
-                          <div className="p-2 bg-red-100 rounded-lg">
-                            <XCircle className="h-5 w-5 text-red-600" />
-                          </div>
-                          <div className="flex-1">
-                            <h4 className="font-semibold text-red-800">
-                              Submission Rejected
-                            </h4>
-                            <p className="text-sm text-red-700 mt-1">
-                              Please review and update the member information,
-                              then resubmit.
-                            </p>
-                            {approvalStatusData.reviewNotes && (
-                              <div className="bg-white/70 rounded-lg p-3 mt-2 border border-red-200">
-                                <p className="text-sm font-semibold text-red-800 mb-1">
-                                  Reason for Rejection:
-                                </p>
-                                <p className="text-sm text-red-700">
-                                  {approvalStatusData.reviewNotes}
-                                </p>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* ── Submit for Approval Button ─────────── */}
-                    {projectDetails?.status !== "Completed" &&
-                      projectDetails?.status !== "Pending Approval" && // Hide if main project is pending
-                      approvalStatus !== "pending" &&
-                      (projectDetails?.isDraft ||
-                        members.some((m) => m.isDraft && !m.isPrimary)) && (
-                        <div
-                          className={cn(
-                            "pt-6 border-t-2 border-slate-200",
-                            isReferenceSidebarClient &&
-                              "sticky bottom-0 z-10 -mx-4 -mb-4 rounded-b-xl border-t border-slate-200 bg-white p-2",
-                          )}
-                        >
-                          <div
-                            className={cn(
-                              "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4",
-                              isReferenceSidebarClient && "gap-2",
-                            )}
-                          >
-                            <div
-                              className={cn(
-                                "text-sm text-slate-500",
-                                isReferenceSidebarClient && "text-[9px]",
-                              )}
-                            >
-                              {members.some((m) => !m.isSubmitted) ? (
-                                isReferenceSidebarClient ? null : (
-                                  <span className="flex items-center gap-1.5 font-semibold text-[#B9273A]">
-                                    <AlertCircle className="h-4 w-4" />
-                                    Complete and save all member details to
-                                    proceed
-                                  </span>
-                                )
-                              ) : projectDetails?.isDraft ? null : (
-                                "Submit your team members for admin review"
-                              )}
-                            </div>
-                            <Button
-                              onClick={handleFinalSubmit}
-                              disabled={isSubmitForApprovalDisabled}
-                              className={cn(
-                                "h-12 px-8 bg-gradient-to-r from-[#166FB5] to-[#4038AF] hover:from-[#166FB5]/90 hover:to-[#4038AF]/90 text-white font-bold shadow-xl hover:shadow-2xl disabled:opacity-50 whitespace-nowrap",
-                                isReferenceSidebarClient &&
-                                  "h-8 px-3 text-[9px] font-medium shadow-none disabled:bg-slate-200 disabled:text-slate-500 disabled:opacity-100",
-                                isReferenceSidebarClient &&
-                                  isSubmitForApprovalDisabled &&
-                                  "disabled:h-9 disabled:border disabled:border-slate-300 disabled:px-4 disabled:text-xs disabled:font-medium disabled:bg-none disabled:bg-slate-200 disabled:text-slate-600 disabled:shadow-none disabled:opacity-100 disabled:hover:bg-none disabled:hover:bg-slate-200",
-                              )}
-                            >
-                              <Send
-                                className={cn(
-                                  "h-5 w-5 mr-2",
-                                  isReferenceSidebarClient && "mr-1 h-3 w-3",
-                                  isReferenceSidebarClient &&
-                                    isSubmitForApprovalDisabled &&
-                                    "disabled:mr-1.5 disabled:h-3.5 disabled:w-3.5",
-                                )}
-                              />
-                              {projectDetails?.isDraft
-                                ? "Submit Project & Team for Approval"
-                                : "Submit Team Members for Approval"}
-                            </Button>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  )}
-
                   {/* ── Project (collapsible) ───────────────────────── */}
                   {shouldShowProjectAndMemberDetails && (() => {
                     const canEditProjectInfo =
@@ -6705,6 +6502,209 @@ export default function ClientPortalPage() {
                       </div>
                     );
                   })()}
+
+                  {shouldShowProjectAndMemberDetails && (
+                    <div
+                      className={cn(
+                        "space-y-2",
+                        isReferenceSidebarClient &&
+                          "-mx-4 space-y-3 rounded-xl border border-slate-200 bg-white px-4 py-4 shadow-sm",
+                      )}
+                    >
+                      {/* Section header */}
+                      <div
+                        className={cn(
+                          "flex items-center justify-between gap-2 flex-wrap",
+                          isReferenceSidebarClient &&
+                            "border-b border-slate-100 pb-3",
+                        )}
+                      >
+                        <div className="flex items-center gap-3">
+                          <div
+                            className={cn(
+                              "p-1.5 bg-[#166FB5]/10 rounded-lg",
+                              isReferenceSidebarClient && "hidden",
+                            )}
+                          >
+                            <Users className="h-4 w-4 text-[#166FB5]" />
+                          </div>
+                          <div>
+                            <h2 className="text-sm font-bold text-slate-800 leading-tight">
+                              Team Members
+                            </h2>
+                            <p
+                              className={cn(
+                                "text-[10px] text-slate-400 uppercase tracking-wider font-semibold",
+                                isReferenceSidebarClient &&
+                                  "mt-1 flex items-center gap-2 text-[9px] font-normal normal-case tracking-normal text-slate-600",
+                              )}
+                            >
+                              {isReferenceSidebarClient ? (
+                                <span>
+                                  {savedMemberCount} of {members.length} saved
+                                </span>
+                              ) : (
+                                <>
+                                  <strong>{savedMemberCount}</strong> /{" "}
+                                  <strong>{members.length}</strong> Saved
+                                </>
+                              )}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          {/* Add Member button (for all projects) */}
+                          <Button
+                            onClick={handleAddMember}
+                            variant="outline"
+                            size="sm"
+                            disabled={
+                              projectDetails?.status === "Completed" ||
+                              approvalStatus === "pending" ||
+                              projectDetails?.status === "Pending Approval"
+                            }
+                            className={cn(
+                              "border-[#166FB5] text-[#166FB5] hover:bg-[#166FB5] hover:text-white disabled:opacity-50",
+                              isReferenceSidebarClient &&
+                                "h-8 rounded-lg px-3 text-[10px] hover:bg-[#166FB5] hover:text-white",
+                            )}
+                          >
+                            <Plus className="h-4 w-4 mr-1" />
+                            New Member
+                          </Button>
+                        </div>
+                      </div>
+
+                    {/* Primary member */}
+                    {primaryMember && (
+                      <div className="space-y-1.5">
+                        {!isReferenceSidebarClient && (
+                          <h3 className="px-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                            Primary Member
+                          </h3>
+                        )}
+                        {renderMemberCard(primaryMember)}
+                      </div>
+                    )}
+
+                    {/* Other members */}
+                    {otherMembers.length > 0 && (
+                      <div className="space-y-1.5">
+                        <h3
+                          className={cn(
+                            "px-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400",
+                            isReferenceSidebarClient &&
+                              "text-[11px] normal-case tracking-normal text-slate-800",
+                          )}
+                        >
+                          Other Members ({otherMembers.length})
+                        </h3>
+                        <div className="space-y-1.5">
+                          {otherMembers.map((member) =>
+                            renderMemberCard(member),
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* ── Approval Banners (REMOVED) ────────────────────── */}
+
+                    {approvalStatus === "rejected" && (
+                      <div className="bg-gradient-to-r from-red-50 to-rose-50 border border-red-200 rounded-xl p-5">
+                        <div className="flex items-center gap-3">
+                          <div className="p-2 bg-red-100 rounded-lg">
+                            <XCircle className="h-5 w-5 text-red-600" />
+                          </div>
+                          <div className="flex-1">
+                            <h4 className="font-semibold text-red-800">
+                              Submission Rejected
+                            </h4>
+                            <p className="text-sm text-red-700 mt-1">
+                              Please review and update the member information,
+                              then resubmit.
+                            </p>
+                            {approvalStatusData.reviewNotes && (
+                              <div className="bg-white/70 rounded-lg p-3 mt-2 border border-red-200">
+                                <p className="text-sm font-semibold text-red-800 mb-1">
+                                  Reason for Rejection:
+                                </p>
+                                <p className="text-sm text-red-700">
+                                  {approvalStatusData.reviewNotes}
+                                </p>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* ── Submit for Approval Button ─────────── */}
+                    {projectDetails?.status !== "Completed" &&
+                      projectDetails?.status !== "Pending Approval" && // Hide if main project is pending
+                      approvalStatus !== "pending" &&
+                      (projectDetails?.isDraft ||
+                        members.some((m) => m.isDraft && !m.isPrimary)) && (
+                        <div
+                          className={cn(
+                            "pt-6 border-t-2 border-slate-200",
+                            isReferenceSidebarClient &&
+                              "sticky bottom-0 z-10 -mx-4 -mb-4 rounded-b-xl border-t border-slate-200 bg-white p-2",
+                          )}
+                        >
+                          <div
+                            className={cn(
+                              "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4",
+                              isReferenceSidebarClient && "gap-2",
+                            )}
+                          >
+                            <div
+                              className={cn(
+                                "text-sm text-slate-500",
+                                isReferenceSidebarClient && "text-[9px]",
+                              )}
+                            >
+                              {members.some((m) => !m.isSubmitted) ? (
+                                isReferenceSidebarClient ? null : (
+                                  <span className="flex items-center gap-1.5 font-semibold text-[#B9273A]">
+                                    <AlertCircle className="h-4 w-4" />
+                                    Complete and save all member details to
+                                    proceed
+                                  </span>
+                                )
+                              ) : projectDetails?.isDraft ? null : (
+                                "Submit your team members for admin review"
+                              )}
+                            </div>
+                            <Button
+                              onClick={handleFinalSubmit}
+                              disabled={isSubmitForApprovalDisabled}
+                              className={cn(
+                                "h-12 px-8 bg-gradient-to-r from-[#166FB5] to-[#4038AF] hover:from-[#166FB5]/90 hover:to-[#4038AF]/90 text-white font-bold shadow-xl hover:shadow-2xl disabled:opacity-50 whitespace-nowrap",
+                                isReferenceSidebarClient &&
+                                  "h-8 px-3 text-[9px] font-medium shadow-none disabled:bg-slate-200 disabled:text-slate-500 disabled:opacity-100",
+                                isReferenceSidebarClient &&
+                                  isSubmitForApprovalDisabled &&
+                                  "disabled:h-9 disabled:border disabled:border-slate-300 disabled:px-4 disabled:text-xs disabled:font-medium disabled:bg-none disabled:bg-slate-200 disabled:text-slate-600 disabled:shadow-none disabled:opacity-100 disabled:hover:bg-none disabled:hover:bg-slate-200",
+                              )}
+                            >
+                              <Send
+                                className={cn(
+                                  "h-5 w-5 mr-2",
+                                  isReferenceSidebarClient && "mr-1 h-3 w-3",
+                                  isReferenceSidebarClient &&
+                                    isSubmitForApprovalDisabled &&
+                                    "disabled:mr-1.5 disabled:h-3.5 disabled:w-3.5",
+                                )}
+                              />
+                              {projectDetails?.isDraft
+                                ? "Submit Project & Team for Approval"
+                                : "Submit Team Members for Approval"}
+                            </Button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   {/* ── Document Panel (shown below Team Members when a doc section is selected) ── */}
                   {selectedProjectPid &&

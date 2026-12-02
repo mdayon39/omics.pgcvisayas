@@ -6169,9 +6169,21 @@ export default function ClientPortalPage() {
                           >
                             {isProjectInfoEditing ? (
                               /* ── Edit mode ─────────────────────────── */
-                              <div className="space-y-3">
+                              <div
+                                className={cn(
+                                  "grid grid-cols-1 gap-4 md:grid-cols-2",
+                                  isReferenceSidebarClient &&
+                                    "grid-cols-1 min-[480px]:grid-cols-2 gap-x-3 gap-y-3",
+                                )}
+                              >
                                 <div className="space-y-1">
-                                  <Label className="text-[10px] font-medium text-slate-400 uppercase tracking-wide">
+                                  <Label
+                                    className={cn(
+                                      "mb-1 block text-sm font-semibold text-slate-700",
+                                      isReferenceSidebarClient &&
+                                        "text-xs font-medium",
+                                    )}
+                                  >
                                     Project Title
                                   </Label>
                                   <Input
@@ -6182,12 +6194,22 @@ export default function ClientPortalPage() {
                                         title: e.target.value,
                                       }))
                                     }
-                                    className="h-8 text-xs"
+                                    className={cn(
+                                      "h-10 bg-white border-slate-200 focus:border-[#166FB5] focus:ring-[#166FB5]/20",
+                                      isReferenceSidebarClient &&
+                                        "h-8 text-xs",
+                                    )}
                                     placeholder="Enter project title"
                                   />
                                 </div>
                                 <div className="space-y-1">
-                                  <Label className="text-[10px] font-medium text-slate-400 uppercase tracking-wide">
+                                  <Label
+                                    className={cn(
+                                      "mb-1 block text-sm font-semibold text-slate-700",
+                                      isReferenceSidebarClient &&
+                                        "text-xs font-medium",
+                                    )}
+                                  >
                                     Project Lead
                                   </Label>
                                   <Input
@@ -6198,12 +6220,22 @@ export default function ClientPortalPage() {
                                         lead: e.target.value,
                                       }))
                                     }
-                                    className="h-8 text-xs"
+                                    className={cn(
+                                      "h-10 bg-white border-slate-200 focus:border-[#166FB5] focus:ring-[#166FB5]/20",
+                                      isReferenceSidebarClient &&
+                                        "h-8 text-xs",
+                                    )}
                                     placeholder="Enter project lead name"
                                   />
                                 </div>
                                 <div className="space-y-1">
-                                  <Label className="text-[10px] font-medium text-slate-400 uppercase tracking-wide">
+                                  <Label
+                                    className={cn(
+                                      "mb-1 block text-sm font-semibold text-slate-700",
+                                      isReferenceSidebarClient &&
+                                        "text-xs font-medium",
+                                    )}
+                                  >
                                     Start Date
                                   </Label>
                                   <Input
@@ -6215,11 +6247,21 @@ export default function ClientPortalPage() {
                                         startDate: e.target.value,
                                       }))
                                     }
-                                    className="h-8 text-xs"
+                                    className={cn(
+                                      "h-10 bg-white border-slate-200 focus:border-[#166FB5] focus:ring-[#166FB5]/20",
+                                      isReferenceSidebarClient &&
+                                        "h-8 text-xs",
+                                    )}
                                   />
                                 </div>
                                 <div className="space-y-1">
-                                  <Label className="text-[10px] font-medium text-slate-400 uppercase tracking-wide">
+                                  <Label
+                                    className={cn(
+                                      "mb-1 block text-sm font-semibold text-slate-700",
+                                      isReferenceSidebarClient &&
+                                        "text-xs font-medium",
+                                    )}
+                                  >
                                     Sending Institution
                                   </Label>
                                   <Select
@@ -6231,7 +6273,13 @@ export default function ClientPortalPage() {
                                       }))
                                     }
                                   >
-                                    <SelectTrigger className="h-8 text-xs">
+                                    <SelectTrigger
+                                      className={cn(
+                                        "h-10 bg-white border-slate-200 focus:border-[#166FB5] focus:ring-[#166FB5]/20",
+                                        isReferenceSidebarClient &&
+                                          "h-8 text-xs",
+                                      )}
+                                    >
                                       <SelectValue placeholder="Select sending institution" />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -6248,7 +6296,13 @@ export default function ClientPortalPage() {
                                   </Select>
                                 </div>
                                 <div className="space-y-1">
-                                  <Label className="text-[10px] font-medium text-slate-400 uppercase tracking-wide">
+                                  <Label
+                                    className={cn(
+                                      "mb-1 block text-sm font-semibold text-slate-700",
+                                      isReferenceSidebarClient &&
+                                        "text-xs font-medium",
+                                    )}
+                                  >
                                     Funding Institution
                                   </Label>
                                   <Input
@@ -6259,11 +6313,15 @@ export default function ClientPortalPage() {
                                         fundingInstitution: e.target.value,
                                       }))
                                     }
-                                    className="h-8 text-xs"
+                                    className={cn(
+                                      "h-10 bg-white border-slate-200 focus:border-[#166FB5] focus:ring-[#166FB5]/20",
+                                      isReferenceSidebarClient &&
+                                        "h-8 text-xs",
+                                    )}
                                     placeholder="Enter funding institution"
                                   />
                                 </div>
-                                <div className="flex items-center gap-2 pt-1">
+                                <div className="col-span-full flex items-center gap-2 pt-1">
                                   <Button
                                     size="sm"
                                     onClick={handleSaveProjectInfo}

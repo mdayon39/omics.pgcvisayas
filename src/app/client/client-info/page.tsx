@@ -6761,24 +6761,13 @@ export default function ClientPortalPage() {
                               )}
                             >
                               {members.some((m) => !m.isSubmitted) ? (
-                                <span
-                                  className={cn(
-                                    "text-[#B9273A] font-semibold flex items-center gap-1.5",
-                                    isReferenceSidebarClient &&
-                                      "text-amber-900",
-                                  )}
-                                >
-                                  <AlertCircle
-                                    className={cn(
-                                      "h-4 w-4",
-                                      isReferenceSidebarClient &&
-                                        "h-3 w-3 text-amber-800",
-                                    )}
-                                  />
-                                  {isReferenceSidebarClient
-                                    ? "Save all member details to enable submission"
-                                    : "Complete and save all member details to proceed"}
-                                </span>
+                                isReferenceSidebarClient ? null : (
+                                  <span className="flex items-center gap-1.5 font-semibold text-[#B9273A]">
+                                    <AlertCircle className="h-4 w-4" />
+                                    Complete and save all member details to
+                                    proceed
+                                  </span>
+                                )
                               ) : projectDetails?.isDraft ? (
                                 <span className="flex items-center gap-1.5 text-blue-600 font-medium">
                                   <CheckCircle2 className="h-4 w-4" />

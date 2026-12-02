@@ -1,95 +1,70 @@
 "use client";
-import { useEffect, useState } from "react";
+
 import { useRouter } from "next/navigation";
+import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, Mail } from "lucide-react";
 
 export default function InquiryThankYouPage() {
-  const [loading, setLoading] = useState(true);
   const router = useRouter();
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1200); // 1.2s loading
-    
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [router]);
 
   const handleGoToPortal = () => {
     router.push("/portal");
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50/50 to-blue-50/30">
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 border-4 border-blue-300 border-t-blue-600 rounded-full animate-spin"></div>
-          <span className="text-lg text-blue-700 font-semibold">
-            Loading...
-          </span>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50/50 to-blue-50/30 flex items-center justify-center p-6">
-      <div className="max-w-md w-full">
-        <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/50 p-8 text-center">
-          {/* Success Icon */}
-          <div className="flex justify-center mb-6">
-            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
-              <CheckCircle2 className="w-8 h-8 text-green-600" />
-            </div>
-          </div>
-
-          {/* Title */}
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-[#166FB5] to-[#4038AF] bg-clip-text text-transparent mb-4">
-            Inquiry Received!
-          </h1>
-
-          {/* Message */}
-          <div className="space-y-4 mb-8">
-            <p className="text-slate-700 leading-relaxed font-semibold">
-              Thank you for reaching out to PGC Visayas for your research needs. Our researchers are currently reviewing your request and will get back to you soon.
-            </p>
-            <p className="text-sm text-slate-500 italic">
-              You will receive a password through your registered email. Kindly use it together with your registered email to log in to our client portal and check the status of your inquiry.
-            </p>
-          </div>
-
-          {/* Action Button */}
-          <Button
-            onClick={handleGoToPortal}
-            className="w-full h-12 bg-gradient-to-r from-[#166FB5] to-[#4038AF] hover:from-[#166FB5]/90 hover:to-[#4038AF]/90 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300 mb-8"
-          >
-            Go to Client Portal
-          </Button>
-
-          {/* Divider */}
-          <div className="border-t border-slate-200 mb-6"></div>
-
-          {/* Contact Information */}
-          <div className="space-y-3">
-            <h3 className="text-lg font-semibold text-slate-800">
-              Have Questions?
-            </h3>
-            <p className="text-slate-600 text-sm">
-              If you have any inquiries, kindly email us at:
-            </p>
-            <div className="flex items-center justify-center gap-2 text-[#166FB5] font-medium">
-              <Mail className="w-4 h-4" />
-              <a
-                href="mailto:sequencing.pgc.upvisayas@up.edu.ph"
-                className="hover:underline"
-              >
-                sequencing.pgc.upvisayas@up.edu.ph
-              </a>
-            </div>
+    <main className="flex min-h-screen items-center justify-center bg-slate-50 p-4 sm:p-6">
+      <section className="w-full max-w-[500px] rounded-2xl border border-slate-200 bg-white px-6 py-10 text-center shadow-sm sm:px-10">
+        <div className="mb-6 flex justify-center">
+          <div className="flex h-[70px] w-[70px] items-center justify-center rounded-full bg-green-100">
+            <Check
+              className="h-8 w-8 stroke-[3] text-green-700"
+              aria-hidden="true"
+            />
           </div>
         </div>
-      </div>
-    </div>
+
+        <h1 className="mb-3 text-3xl font-bold text-[#3B1C6A]">
+          Inquiry received
+        </h1>
+
+        <p className="mb-6 text-base leading-7 text-slate-700">
+          Thank you for contacting PGC Visayas. Our researchers are reviewing
+          your request and will get back to you soon.
+        </p>
+
+        <div className="mb-5 rounded-xl bg-slate-100 px-5 py-5 text-left">
+          <h2 className="mb-2 text-sm font-bold text-slate-900">
+            What happens next
+          </h2>
+          <ol className="list-decimal space-y-1 pl-5 text-sm leading-6 text-slate-700">
+            <li>We email you a temporary password.</li>
+            <li>Log in with your registered email and that password.</li>
+            <li>Track the status of your inquiry in the client portal.</li>
+          </ol>
+        </div>
+
+        <Button
+          onClick={handleGoToPortal}
+          className="mb-5 h-14 w-full rounded-lg bg-[#3F2073] text-base font-semibold text-white hover:bg-[#32185D] focus-visible:ring-[#3F2073]"
+        >
+          Go to client portal
+        </Button>
+
+        <div className="mb-5 border-t border-slate-200" />
+
+        <h2 className="mb-1 text-base font-semibold text-slate-900">
+          Have questions?
+        </h2>
+        <p className="text-sm text-slate-700">
+          Email us at{" "}
+          <a
+            href="mailto:sequencing.pgc.upvisayas@up.edu.ph"
+            className="font-semibold text-[#3F2073] underline"
+          >
+            sequencing.pgc.upvisayas@up.edu.ph
+          </a>
+        </p>
+      </section>
+    </main>
   );
 }

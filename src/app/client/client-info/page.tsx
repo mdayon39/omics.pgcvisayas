@@ -6169,21 +6169,9 @@ export default function ClientPortalPage() {
                           >
                             {isProjectInfoEditing ? (
                               /* ── Edit mode ─────────────────────────── */
-                              <div
-                                className={cn(
-                                  "grid grid-cols-1 gap-4 md:grid-cols-2",
-                                  isReferenceSidebarClient &&
-                                    "grid-cols-1 min-[480px]:grid-cols-2 gap-x-3 gap-y-3",
-                                )}
-                              >
+                              <div className="space-y-3">
                                 <div className="space-y-1">
-                                  <Label
-                                    className={cn(
-                                      "mb-1 block text-sm font-semibold text-slate-700",
-                                      isReferenceSidebarClient &&
-                                        "text-xs font-medium",
-                                    )}
-                                  >
+                                  <Label className="text-[10px] font-medium text-slate-400 uppercase tracking-wide">
                                     Project Title
                                   </Label>
                                   <Input
@@ -6194,22 +6182,12 @@ export default function ClientPortalPage() {
                                         title: e.target.value,
                                       }))
                                     }
-                                    className={cn(
-                                      "h-10 bg-white border-slate-200 focus:border-[#166FB5] focus:ring-[#166FB5]/20",
-                                      isReferenceSidebarClient &&
-                                        "h-8 text-xs",
-                                    )}
+                                    className="h-8 text-xs"
                                     placeholder="Enter project title"
                                   />
                                 </div>
                                 <div className="space-y-1">
-                                  <Label
-                                    className={cn(
-                                      "mb-1 block text-sm font-semibold text-slate-700",
-                                      isReferenceSidebarClient &&
-                                        "text-xs font-medium",
-                                    )}
-                                  >
+                                  <Label className="text-[10px] font-medium text-slate-400 uppercase tracking-wide">
                                     Project Lead
                                   </Label>
                                   <Input
@@ -6220,22 +6198,12 @@ export default function ClientPortalPage() {
                                         lead: e.target.value,
                                       }))
                                     }
-                                    className={cn(
-                                      "h-10 bg-white border-slate-200 focus:border-[#166FB5] focus:ring-[#166FB5]/20",
-                                      isReferenceSidebarClient &&
-                                        "h-8 text-xs",
-                                    )}
+                                    className="h-8 text-xs"
                                     placeholder="Enter project lead name"
                                   />
                                 </div>
                                 <div className="space-y-1">
-                                  <Label
-                                    className={cn(
-                                      "mb-1 block text-sm font-semibold text-slate-700",
-                                      isReferenceSidebarClient &&
-                                        "text-xs font-medium",
-                                    )}
-                                  >
+                                  <Label className="text-[10px] font-medium text-slate-400 uppercase tracking-wide">
                                     Start Date
                                   </Label>
                                   <Input
@@ -6247,21 +6215,11 @@ export default function ClientPortalPage() {
                                         startDate: e.target.value,
                                       }))
                                     }
-                                    className={cn(
-                                      "h-10 bg-white border-slate-200 focus:border-[#166FB5] focus:ring-[#166FB5]/20",
-                                      isReferenceSidebarClient &&
-                                        "h-8 text-xs",
-                                    )}
+                                    className="h-8 text-xs"
                                   />
                                 </div>
                                 <div className="space-y-1">
-                                  <Label
-                                    className={cn(
-                                      "mb-1 block text-sm font-semibold text-slate-700",
-                                      isReferenceSidebarClient &&
-                                        "text-xs font-medium",
-                                    )}
-                                  >
+                                  <Label className="text-[10px] font-medium text-slate-400 uppercase tracking-wide">
                                     Sending Institution
                                   </Label>
                                   <Select
@@ -6273,13 +6231,7 @@ export default function ClientPortalPage() {
                                       }))
                                     }
                                   >
-                                    <SelectTrigger
-                                      className={cn(
-                                        "h-10 bg-white border-slate-200 focus:border-[#166FB5] focus:ring-[#166FB5]/20",
-                                        isReferenceSidebarClient &&
-                                          "h-8 text-xs",
-                                      )}
-                                    >
+                                    <SelectTrigger className="h-8 text-xs">
                                       <SelectValue placeholder="Select sending institution" />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -6296,13 +6248,7 @@ export default function ClientPortalPage() {
                                   </Select>
                                 </div>
                                 <div className="space-y-1">
-                                  <Label
-                                    className={cn(
-                                      "mb-1 block text-sm font-semibold text-slate-700",
-                                      isReferenceSidebarClient &&
-                                        "text-xs font-medium",
-                                    )}
-                                  >
+                                  <Label className="text-[10px] font-medium text-slate-400 uppercase tracking-wide">
                                     Funding Institution
                                   </Label>
                                   <Input
@@ -6313,15 +6259,11 @@ export default function ClientPortalPage() {
                                         fundingInstitution: e.target.value,
                                       }))
                                     }
-                                    className={cn(
-                                      "h-10 bg-white border-slate-200 focus:border-[#166FB5] focus:ring-[#166FB5]/20",
-                                      isReferenceSidebarClient &&
-                                        "h-8 text-xs",
-                                    )}
+                                    className="h-8 text-xs"
                                     placeholder="Enter funding institution"
                                   />
                                 </div>
-                                <div className="col-span-full flex items-center gap-2 pt-1">
+                                <div className="flex items-center gap-2 pt-1">
                                   <Button
                                     size="sm"
                                     onClick={handleSaveProjectInfo}
@@ -6352,204 +6294,77 @@ export default function ClientPortalPage() {
                               /* ── Read-only view ──────────────────────── */
                               <div
                                 className={cn(
-                                  "grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3",
+                                  "grid grid-cols-1 gap-4 md:grid-cols-2",
                                   isReferenceSidebarClient &&
-                                    "grid-cols-2 gap-x-4 gap-y-4",
+                                    "grid-cols-1 min-[480px]:grid-cols-2 gap-x-3 gap-y-3",
                                 )}
                               >
-                                <div
-                                  className={cn(
-                                    "flex items-start gap-2",
-                                    isReferenceSidebarClient && "gap-0",
-                                  )}
-                                >
-                                  <User
-                                    className={cn(
-                                      "h-3.5 w-3.5 text-slate-400 mt-0.5 flex-shrink-0",
-                                      isReferenceSidebarClient && "hidden",
-                                    )}
-                                  />
-                                  <div>
+                                {[
+                                  {
+                                    label: "Project Lead",
+                                    value: projectDetails.lead || "—",
+                                  },
+                                  {
+                                    label: "Status",
+                                    value: projectDetails.status || "—",
+                                  },
+                                  {
+                                    label: "Start Date",
+                                    value: projectDetails.startDate
+                                      ? (() => {
+                                          try {
+                                            const date =
+                                              projectDetails.startDate instanceof
+                                              Date
+                                                ? projectDetails.startDate
+                                                : new Date(
+                                                    projectDetails.startDate as string,
+                                                  );
+                                            return isNaN(date.getTime())
+                                              ? "—"
+                                              : format(date, "MMM d, yyyy");
+                                          } catch {
+                                            return "—";
+                                          }
+                                        })()
+                                      : "—",
+                                  },
+                                  {
+                                    label: "Sending Institution",
+                                    value:
+                                      projectDetails.sendingInstitution || "—",
+                                  },
+                                  {
+                                    label: "Funding Institution",
+                                    value:
+                                      projectDetails.fundingInstitution || "—",
+                                  },
+                                ].map((field) => (
+                                  <div key={field.label} className="min-w-0">
                                     <p
                                       className={cn(
-                                        "text-[10px] font-medium text-slate-400 uppercase tracking-wide",
+                                        "mb-1 block text-sm font-semibold text-slate-700",
                                         isReferenceSidebarClient &&
-                                          "text-[11px] normal-case tracking-normal text-slate-700",
+                                          "text-xs font-medium",
                                       )}
                                     >
-                                      Project Lead
+                                      {field.label}
                                     </p>
-                                    <p
+                                    <div
                                       className={cn(
-                                        "text-xs text-slate-700 font-medium",
+                                        "flex min-h-10 items-center break-words rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700",
                                         isReferenceSidebarClient &&
-                                          "text-[11px] text-slate-900",
-                                      )}
-                                    >
-                                      {projectDetails.lead || "—"}
-                                    </p>
-                                  </div>
-                                </div>
-
-                                <div
-                                  className={cn(
-                                    "flex items-start gap-2",
-                                    isReferenceSidebarClient && "gap-0",
-                                  )}
-                                >
-                                  <ShieldCheck
-                                    className={cn(
-                                      "h-3.5 w-3.5 text-slate-400 mt-0.5 flex-shrink-0",
-                                      isReferenceSidebarClient && "hidden",
-                                    )}
-                                  />
-                                  <div>
-                                    <p
-                                      className={cn(
-                                        "text-[10px] font-medium text-slate-400 uppercase tracking-wide",
-                                        isReferenceSidebarClient &&
-                                          "text-[11px] normal-case tracking-normal text-slate-700",
-                                      )}
-                                    >
-                                      Status
-                                    </p>
-                                    <p
-                                      className={cn(
-                                        "text-xs text-slate-700 font-medium",
-                                        isReferenceSidebarClient &&
+                                          "min-h-8 px-2 py-1 text-xs",
+                                        field.label === "Status" &&
                                           projectDetails.status ===
                                             "Cancelled" &&
                                           "text-red-700",
                                       )}
                                     >
-                                      {isReferenceSidebarClient &&
-                                        projectDetails.status ===
-                                          "Cancelled" && (
-                                          <span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-red-600 align-middle" />
-                                        )}
-                                      {projectDetails.status || "—"}
-                                    </p>
+                                      {field.value}
+                                    </div>
                                   </div>
-                                </div>
-
-                                <div
-                                  className={cn(
-                                    "flex items-start gap-2",
-                                    isReferenceSidebarClient && "gap-0",
-                                  )}
-                                >
-                                  <Calendar
-                                    className={cn(
-                                      "h-3.5 w-3.5 text-slate-400 mt-0.5 flex-shrink-0",
-                                      isReferenceSidebarClient && "hidden",
-                                    )}
-                                  />
-                                  <div>
-                                    <p
-                                      className={cn(
-                                        "text-[10px] font-medium text-slate-400 uppercase tracking-wide",
-                                        isReferenceSidebarClient &&
-                                          "text-[11px] normal-case tracking-normal text-slate-700",
-                                      )}
-                                    >
-                                      Start Date
-                                    </p>
-                                    <p
-                                      className={cn(
-                                        "text-xs text-slate-700 font-medium",
-                                        isReferenceSidebarClient &&
-                                          "text-[11px] text-slate-900",
-                                      )}
-                                    >
-                                      {projectDetails.startDate
-                                        ? (() => {
-                                            try {
-                                              const d =
-                                                projectDetails.startDate instanceof
-                                                Date
-                                                  ? projectDetails.startDate
-                                                  : new Date(
-                                                      projectDetails.startDate as string,
-                                                    );
-                                              return isNaN(d.getTime())
-                                                ? "—"
-                                                : format(d, "MMM d, yyyy");
-                                            } catch {
-                                              return "—";
-                                            }
-                                          })()
-                                        : "—"}
-                                    </p>
-                                  </div>
-                                </div>
-
-                                <div
-                                  className={cn(
-                                    "flex items-start gap-2",
-                                    isReferenceSidebarClient && "gap-0",
-                                  )}
-                                >
-                                  <Building2
-                                    className={cn(
-                                      "h-3.5 w-3.5 text-slate-400 mt-0.5 flex-shrink-0",
-                                      isReferenceSidebarClient && "hidden",
-                                    )}
-                                  />
-                                  <div>
-                                    <p
-                                      className={cn(
-                                        "text-[10px] font-medium text-slate-400 uppercase tracking-wide",
-                                        isReferenceSidebarClient &&
-                                          "text-[11px] normal-case tracking-normal text-slate-700",
-                                      )}
-                                    >
-                                      Sending Institution
-                                    </p>
-                                    <p
-                                      className={cn(
-                                        "text-xs text-slate-700 font-medium",
-                                        isReferenceSidebarClient &&
-                                          "text-[11px] text-slate-900",
-                                      )}
-                                    >
-                                      {projectDetails.sendingInstitution || "—"}
-                                    </p>
-                                  </div>
-                                </div>
-
-                                <div
-                                  className={cn(
-                                    "flex items-start gap-2",
-                                    isReferenceSidebarClient && "gap-0",
-                                  )}
-                                >
-                                  <Briefcase
-                                    className={cn(
-                                      "h-3.5 w-3.5 text-slate-400 mt-0.5 flex-shrink-0",
-                                      isReferenceSidebarClient && "hidden",
-                                    )}
-                                  />
-                                  <div>
-                                    <p
-                                      className={cn(
-                                        "text-[10px] font-medium text-slate-400 uppercase tracking-wide",
-                                        isReferenceSidebarClient &&
-                                          "text-[11px] normal-case tracking-normal text-slate-700",
-                                      )}
-                                    >
-                                      Funding Institution
-                                    </p>
-                                    <p
-                                      className={cn(
-                                        "text-xs text-slate-700 font-medium",
-                                        isReferenceSidebarClient &&
-                                          "text-[11px] text-slate-900",
-                                      )}
-                                    >
-                                      {projectDetails.fundingInstitution || "—"}
-                                    </p>
-                                  </div>
-                                </div>
+                                ))}
                               </div>
                             )}
                           </div>

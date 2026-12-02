@@ -11235,11 +11235,11 @@ export default function ClientPortalPage() {
             </div>
 
             {projectRequest && (
-              <div className="space-y-2 rounded-lg border border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 p-4">
-                <p className="mb-2 text-sm font-semibold text-blue-900">
+              <div className="space-y-2 rounded-lg border border-green-200 bg-gradient-to-r from-green-50 to-emerald-50 p-4">
+                <p className="mb-2 text-sm font-semibold text-green-900">
                   Project Details:
                 </p>
-                <div className="space-y-1 text-xs text-blue-800">
+                <div className="space-y-1 text-xs text-green-800">
                   <div>
                     <strong>Title:</strong> {projectRequest.title || "—"}
                   </div>

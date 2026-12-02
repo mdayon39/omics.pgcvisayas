@@ -6768,12 +6768,7 @@ export default function ClientPortalPage() {
                                     proceed
                                   </span>
                                 )
-                              ) : projectDetails?.isDraft ? (
-                                <span className="flex items-center gap-1.5 text-blue-600 font-medium">
-                                  <CheckCircle2 className="h-4 w-4" />
-                                  Ready to submit project and team details
-                                </span>
-                              ) : (
+                              ) : projectDetails?.isDraft ? null : (
                                 "Submit your team members for admin review"
                               )}
                             </div>

@@ -5941,7 +5941,12 @@ export default function ClientPortalPage() {
                                 projectDetails.status === "Pending Approval"
                                   ? "bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200"
                                   : projectDetails.status === "Ongoing"
-                                    ? "bg-[#F4FCEB] border-[#DAF0BE]"
+                                    ? isChargeSlipReceived &&
+                                      !hasSubmittedOfficialReceipt &&
+                                      !isServiceReportPending &&
+                                      !isServiceReportAvailable
+                                      ? "bg-[#FAEEDA] border-[#DAF0BE]"
+                                      : "bg-[#F4FCEB] border-[#DAF0BE]"
                                     : "bg-gradient-to-r from-red-50 to-pink-50 border-red-200"
                               }`
                       }

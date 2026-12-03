@@ -7820,20 +7820,10 @@ export default function ClientPortalPage() {
                                                                 );
                                                               }
                                                             }}
-                                                            className={cn(
-                                                              "inline-flex h-8 items-center gap-1 rounded-md bg-blue-600 px-3 text-xs font-medium text-white hover:bg-blue-700",
-                                                              isReferenceSidebarClient &&
-                                                                "h-10 rounded-lg border border-blue-200 bg-blue-100 px-4 text-sm font-semibold text-blue-700 hover:bg-blue-200",
-                                                            )}
+                                                            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-100 px-4 text-sm font-semibold text-blue-700 hover:bg-blue-200"
                                                           >
-                                                            {isReferenceSidebarClient ? (
-                                                              <Eye className="h-3.5 w-3.5" />
-                                                            ) : (
-                                                              <Download className="h-3 w-3" />
-                                                            )}
-                                                            {isReferenceSidebarClient
-                                                              ? "Open report"
-                                                              : "Open Report"}
+                                                            <Eye className="h-3.5 w-3.5" />
+                                                            Open Report
                                                           </a>
                                                         )}
                                                     </div>

@@ -3908,7 +3908,11 @@ export default function ClientPortalPage() {
         complete: hasSubmittedProjectAndMemberDetails,
       },
       {
-        completedLabel: "Sample Information Submitted",
+        completedLabel:
+          hasAcknowledgedUploadedSampleSubmission ||
+          hasAcknowledgedWorkflowSampleForm
+            ? "Sample Information Acknowledged"
+            : "Sample Information Submitted",
         pendingLabel: "Submit Sample Information",
         complete: hasSubmittedSampleInformation,
       },
@@ -3931,6 +3935,8 @@ export default function ClientPortalPage() {
   }, [
     approvalStatus,
     currentInquiry,
+    hasAcknowledgedUploadedSampleSubmission,
+    hasAcknowledgedWorkflowSampleForm,
     isProjectAndTeamApproved,
     hasUploadedServiceReport,
     hasUploadedSampleSubmission,
@@ -3946,7 +3952,9 @@ export default function ClientPortalPage() {
   ]);
   const isSampleInformationSubmitted =
     clientWorkflowSteps.find(
-      (step) => step.completedLabel === "Sample Information Submitted",
+      (step) =>
+        step.completedLabel === "Sample Information Submitted" ||
+        step.completedLabel === "Sample Information Acknowledged",
     )?.complete ?? false;
   const isChargeSlipReceived =
     clientWorkflowSteps.find(

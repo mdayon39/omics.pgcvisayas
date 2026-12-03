@@ -6841,10 +6841,12 @@ export default function ClientPortalPage() {
                           iconBg: "bg-purple-50",
                         },
                         sampleForm: {
-                          icon: <FileText className="h-4 w-4 text-red-600" />,
+                          icon: (
+                            <FlaskConical className="h-4 w-4 text-orange-600" />
+                          ),
                           label: "Sample Submission Form",
                           accent: "text-slate-900",
-                          iconBg: "bg-red-50",
+                          iconBg: "bg-orange-50",
                         },
                         chargeSlips: {
                           icon: (

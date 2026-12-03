@@ -7037,9 +7037,9 @@ export default function ClientPortalPage() {
                                                   href={`/client/view-document?type=quotation&ref=${quotation.referenceNumber}`}
                                                   target="_blank"
                                                   rel="noopener noreferrer"
-                                                  className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-violet-100 px-2.5 py-1.5 text-[11px] font-semibold text-violet-800 transition hover:bg-violet-200"
+                                                  className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-violet-100 px-2.5 py-1.5 text-sm font-semibold text-violet-800 transition hover:bg-violet-200"
                                                 >
-                                                  <FileText className="h-3.5 w-3.5 shrink-0" />
+                                                  <Eye className="h-4 w-4 shrink-0" />
                                                   <span className="truncate">
                                                     {quotation.referenceNumber}
                                                   </span>

@@ -5257,9 +5257,17 @@ export default function ClientPortalPage() {
                                         : "documents"
                                     }`}
                               </span>
-                              {project.status === "Ongoing" && (
-                                <span className="inline-flex shrink-0 items-center rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[10px] font-medium text-blue-700">
-                                  Ongoing
+                              {(project.status === "Ongoing" ||
+                                project.status === "Completed") && (
+                                <span
+                                  className={cn(
+                                    "inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-medium",
+                                    project.status === "Completed"
+                                      ? "border-emerald-200 bg-[#E3F5EC] text-emerald-700"
+                                      : "border-blue-200 bg-blue-50 text-blue-700",
+                                  )}
+                                >
+                                  {project.status}
                                 </span>
                               )}
                             </div>

@@ -562,11 +562,7 @@ export default function DownloadForms({
                                   : "—"}{" "}
                                 {f.acknowledgedByAdmin && (
                                   <>
-                                    {" · "}
-                                    <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
-                                      Acknowledged
-                                    </span>
-                                    {" - "}
+                                    {" · Acknowledged on "}
                                     {f.acknowledgedAt
                                       ? format(
                                           f.acknowledgedAt.toDate(),
@@ -595,10 +591,26 @@ export default function DownloadForms({
                             )}
                           </span>
                         </div>
-                        {referenceClientDesign && !f.acknowledgedByAdmin && (
-                          <span className="ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700">
-                            <CheckCircle2 className="h-2.5 w-2.5 text-blue-700" />
-                            Submitted
+                        {referenceClientDesign && (
+                          <span
+                            className={cn(
+                              "ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold",
+                              f.acknowledgedByAdmin
+                                ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                                : "border-blue-200 bg-blue-50 text-blue-700",
+                            )}
+                          >
+                            <CheckCircle2
+                              className={cn(
+                                "h-2.5 w-2.5",
+                                f.acknowledgedByAdmin
+                                  ? "text-emerald-700"
+                                  : "text-blue-700",
+                              )}
+                            />
+                            {f.acknowledgedByAdmin
+                              ? "Acknowledged"
+                              : "Submitted"}
                           </span>
                         )}
                       </div>

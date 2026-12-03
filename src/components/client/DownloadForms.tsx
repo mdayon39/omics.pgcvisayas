@@ -502,7 +502,12 @@ export default function DownloadForms({
                         className={cn(
                           "flex items-center gap-1.5 rounded-md bg-slate-50 border border-slate-100 px-2 py-0.5",
                           referenceClientDesign &&
-                            "gap-2.5 rounded-lg border border-slate-200 bg-white px-2.5 py-2",
+                            cn(
+                              "gap-2.5 rounded-lg border px-2.5 py-2",
+                              f.acknowledgedByAdmin
+                                ? "border-emerald-200 bg-emerald-50"
+                                : "border-blue-200 bg-blue-50",
+                            ),
                         )}
                       >
                         <span

@@ -6017,6 +6017,7 @@ export default function ClientPortalPage() {
                               <>
                                 <p className="text-xs font-semibold leading-none text-[#9A3412]">
                                   Project &amp; Team Details Submitted!
+                                  {" "}Awaiting Approval
                                 </p>
                                 <p className="text-xs leading-relaxed text-[#B45309]">
                                   You may now proceed with submitting your{" "}

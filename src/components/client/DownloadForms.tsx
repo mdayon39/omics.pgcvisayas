@@ -502,12 +502,7 @@ export default function DownloadForms({
                         className={cn(
                           "flex items-center gap-1.5 rounded-md bg-slate-50 border border-slate-100 px-2 py-0.5",
                           referenceClientDesign &&
-                            cn(
-                              "gap-2.5 rounded-lg border px-2.5 py-2",
-                              f.acknowledgedByAdmin
-                                ? "border-emerald-200 bg-emerald-50"
-                                : "border-blue-200 bg-blue-50",
-                            ),
+                            "gap-2.5 rounded-lg border border-slate-200 bg-white px-2.5 py-2",
                         )}
                       >
                         <span
@@ -568,7 +563,7 @@ export default function DownloadForms({
                                 {f.acknowledgedByAdmin && (
                                   <>
                                     {" · "}
-                                    <span className="rounded-sm bg-yellow-300 px-1 py-0.5 text-slate-800 box-decoration-clone">
+                                    <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
                                       Acknowledged
                                     </span>
                                     {" - "}
@@ -601,8 +596,8 @@ export default function DownloadForms({
                           </span>
                         </div>
                         {referenceClientDesign && !f.acknowledgedByAdmin && (
-                          <span className="ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
-                            <CheckCircle2 className="h-2.5 w-2.5" />
+                          <span className="ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-700">
+                            <CheckCircle2 className="h-2.5 w-2.5 text-blue-700" />
                             Submitted
                           </span>
                         )}

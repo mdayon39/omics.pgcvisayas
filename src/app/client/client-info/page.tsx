@@ -7654,11 +7654,8 @@ export default function ClientPortalPage() {
                                                           item.id}
                                                       </span>
                                                     )}
-                                                    {isReferenceSidebarClient ? (
-                                                      <span className="block text-[11px] text-slate-500">
-                                                        PDF document
-                                                      </span>
-                                                    ) : uploadedDate ? (
+                                                    {!isReferenceSidebarClient &&
+                                                    uploadedDate ? (
                                                       <span
                                                         className={cn(
                                                           "text-[10px] font-medium text-slate-400",

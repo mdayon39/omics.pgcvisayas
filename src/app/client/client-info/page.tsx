@@ -3494,7 +3494,7 @@ export default function ClientPortalPage() {
 
   const statusColors: Record<string, string> = {
     Draft: "bg-slate-100 text-slate-700 border-slate-200",
-    "Pending Approval": "bg-blue-600 text-white shadow-sm",
+    "Pending Approval": "bg-blue-500 text-white border-0 shadow-sm",
     Rejected: "bg-red-100 text-red-700 border-red-200",
     Pending: "bg-blue-100 text-blue-700 border-blue-200",
     Ongoing: "bg-green-100 text-green-700 border-green-200",
@@ -6247,6 +6247,17 @@ export default function ClientPortalPage() {
                             </div>
                           </div>
                           <div className="flex items-center gap-1">
+                            {projectDetails.status && (
+                              <Badge
+                                className={cn(
+                                  statusColors[projectDetails.status] ??
+                                    "bg-slate-100 text-slate-700 border-slate-200",
+                                  "h-5 px-2 text-[10px] font-semibold",
+                                )}
+                              >
+                                {projectDetails.status}
+                              </Badge>
+                            )}
                             {canEditProjectInfo &&
                               isProjectInfoExpanded &&
                               !isProjectInfoEditing && (
@@ -6472,10 +6483,6 @@ export default function ClientPortalPage() {
                                   {
                                     label: "Project Lead",
                                     value: projectDetails.lead || "—",
-                                  },
-                                  {
-                                    label: "Status",
-                                    value: projectDetails.status || "—",
                                   },
                                   {
                                     label: "Start Date",

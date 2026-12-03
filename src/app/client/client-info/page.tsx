@@ -143,7 +143,6 @@ import {
   LogOut,
   Menu,
   FileText,
-  Receipt,
   Settings,
   Key,
   Info,
@@ -5586,22 +5585,18 @@ export default function ClientPortalPage() {
                                         );
                                     }}
                                   >
-                                    {isReferenceSidebarClient ? (
-                                      <Receipt className="h-3 w-3 flex-shrink-0 text-green-600" />
-                                    ) : (
-                                      <div className="flex items-center justify-center w-3 h-3 flex-shrink-0">
-                                        <span
-                                          className={cn(
-                                            "text-[13px] font-bold leading-none",
-                                            isActive
-                                              ? "text-green-600"
-                                              : "text-green-500",
-                                          )}
-                                        >
-                                          ₱
-                                        </span>
-                                      </div>
-                                    )}
+                                    <div className="flex h-3 w-3 flex-shrink-0 items-center justify-center">
+                                      <span
+                                        className={cn(
+                                          "text-[13px] font-bold leading-none",
+                                          isActive
+                                            ? "text-green-600"
+                                            : "text-green-500",
+                                        )}
+                                      >
+                                        ₱
+                                      </span>
+                                    </div>
                                     <span
                                       className={cn(
                                         "text-sm font-semibold flex-1",
@@ -7250,7 +7245,9 @@ export default function ClientPortalPage() {
                                 </div>
                               ) : (panelDocs?.chargeSlips.length || 0) === 0 ? (
                                 <div className="text-center py-10 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-                                  <Receipt className="h-8 w-8 text-slate-300 mx-auto mb-2" />
+                                  <span className="mx-auto mb-2 block text-4xl font-bold leading-none text-slate-300">
+                                    ₱
+                                  </span>
                                   <p className="text-sm text-slate-400 italic">
                                     No charge slips issued for this project yet.
                                   </p>

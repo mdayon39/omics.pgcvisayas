@@ -7882,7 +7882,7 @@ export default function ClientPortalPage() {
                                                           );
                                                         }}
                                                         className={cn(
-                                                          "inline-flex h-8 items-center gap-1 rounded-md bg-emerald-600 px-3 text-xs font-medium text-white hover:bg-emerald-700",
+                                                          "inline-flex h-10 items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-100 px-4 text-sm font-semibold text-blue-700 hover:bg-blue-200",
                                                           isReceiving &&
                                                             "pointer-events-none opacity-50",
                                                         )}
@@ -7890,7 +7890,7 @@ export default function ClientPortalPage() {
                                                         {isReceiving ? (
                                                           <Loader2 className="h-3 w-3 animate-spin" />
                                                         ) : (
-                                                          <ExternalLink className="h-3.5 w-3.5" />
+                                                          <Eye className="h-3.5 w-3.5" />
                                                         )}
                                                         Open Report
                                                       </a>

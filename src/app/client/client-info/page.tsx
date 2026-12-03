@@ -157,8 +157,8 @@ import {
   ClipboardCheck,
   ClipboardList,
   FileSpreadsheet,
-  ShieldEllipsis,
   Stamp,
+  Dna,
   ArrowRight,
   Download,
   Eye,
@@ -177,6 +177,53 @@ import { isReferenceClient } from "@/constants/referenceClients";
 // ────────────────────────────────────────────────────────────────
 //  Formatting Helpers
 // ────────────────────────────────────────────────────────────────
+
+const ServiceReportIcon = ({
+  size = "md",
+}: {
+  size?: "sm" | "md" | "lg";
+}) => {
+  const iconSizes = {
+    sm: {
+      container: "h-5 w-5",
+      file: "h-3.5 w-3.5",
+      badge: "-bottom-0.5 -right-0.5 h-2.5 w-2.5",
+      dna: "h-1.5 w-1.5",
+    },
+    md: {
+      container: "h-6 w-6",
+      file: "h-4 w-4",
+      badge: "-bottom-1 -right-1 h-3 w-3",
+      dna: "h-2 w-2",
+    },
+    lg: {
+      container: "h-10 w-10",
+      file: "h-7 w-7",
+      badge: "-bottom-1 -right-1 h-4 w-4",
+      dna: "h-3 w-3",
+    },
+  }[size];
+
+  return (
+    <span
+      className={cn(
+        "relative inline-flex shrink-0 items-center justify-center rounded-md bg-blue-100 text-blue-700",
+        iconSizes.container,
+      )}
+      aria-hidden="true"
+    >
+      <FileText className={iconSizes.file} />
+      <span
+        className={cn(
+          "absolute inline-flex items-center justify-center rounded-full border border-blue-200 bg-white text-blue-700",
+          iconSizes.badge,
+        )}
+      >
+        <Dna className={iconSizes.dna} />
+      </span>
+    </span>
+  );
+};
 
 const createAnnouncementHelixPath = (direction: 1 | -1) =>
   Array.from({ length: 49 }, (_, index) => {
@@ -5695,18 +5742,7 @@ export default function ClientPortalPage() {
                                           );
                                       }}
                                     >
-                                      {isReferenceSidebarClient ? (
-                                        <ClipboardCheck className="h-3 w-3 flex-shrink-0 text-blue-500" />
-                                      ) : (
-                                        <ShieldEllipsis
-                                          className={cn(
-                                            "h-3 w-3 flex-shrink-0",
-                                            isActive
-                                              ? "text-blue-600"
-                                              : "text-blue-500",
-                                          )}
-                                        />
-                                      )}
+                                      <ServiceReportIcon size="sm" />
                                       <span
                                         className={cn(
                                           "text-sm font-semibold flex-1",
@@ -6883,9 +6919,7 @@ export default function ClientPortalPage() {
                           iconBg: "bg-green-50",
                         },
                         serviceReports: {
-                          icon: (
-                            <ShieldEllipsis className="h-4 w-4 text-blue-600" />
-                          ),
+                          icon: <ServiceReportIcon size="md" />,
                           label: "Service Reports",
                           accent: "text-blue-700",
                           iconBg: "bg-blue-50",
@@ -7535,7 +7569,9 @@ export default function ClientPortalPage() {
                                     </div>
                                   ) : !hasServiceReports ? (
                                     <div className="text-center py-10 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-                                      <ShieldEllipsis className="h-8 w-8 text-slate-300 mx-auto mb-2" />
+                                      <div className="mb-2 flex justify-center">
+                                        <ServiceReportIcon size="lg" />
+                                      </div>
                                       <p className="text-sm text-slate-400 italic">
                                         No service reports available yet.
                                       </p>

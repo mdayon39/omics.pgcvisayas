@@ -5998,7 +5998,8 @@ export default function ClientPortalPage() {
                             isSampleInformationSubmittedBeforeIds ? (
                               <>
                                 <p className="text-xs font-semibold text-blue-900 leading-none">
-                                  Sample Information Submitted!
+                                  Sample Information Submitted! Awaiting
+                                  Acknowledgement
                                 </p>
                                 <p className="text-xs text-blue-700 leading-relaxed">
                                   The admin will review your submitted sample
@@ -6007,10 +6008,9 @@ export default function ClientPortalPage() {
                                   are needed.
                                 </p>
                                 <p className="text-xs text-blue-700 leading-relaxed">
-                                  You may also use the Chatbox to follow up on
-                                  your sample submission or coordinate with the
-                                  admin regarding the shipment and delivery of
-                                  your samples to PGC Visayas.
+                                  For follow-ups or sample shipment
+                                  coordination, please use the Chatbox to
+                                  communicate with the admin.
                                 </p>
                               </>
                             ) : (

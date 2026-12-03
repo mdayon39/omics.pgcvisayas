@@ -3899,8 +3899,16 @@ export default function ClientPortalPage() {
         );
       },
     ) ?? false;
+  const hasVerifiedSettledChargeSlip =
+    workflowProjectDocuments?.chargeSlips?.some(
+      (chargeSlip) =>
+        chargeSlip.orStatus === "Validated" &&
+        ["paid", "waived"].includes((chargeSlip.status ?? "").toLowerCase()),
+    ) ?? false;
   const isServiceReportAvailable =
     hasUploadedServiceReport && hasSettledChargeSlip;
+  const isAwaitingServiceReport =
+    !hasUploadedServiceReport && hasVerifiedSettledChargeSlip;
   const hasClientOpenedServiceReport =
     workflowProjectDocuments?.serviceReports?.some(
       (report) => report.status === "received",
@@ -5981,7 +5989,9 @@ export default function ClientPortalPage() {
                                 projectDetails.status === "Pending Approval"
                                   ? "bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200"
                                   : projectDetails.status === "Ongoing"
-                                    ? isServiceReportPending
+                                    ? isAwaitingServiceReport
+                                      ? "bg-blue-50 border-blue-200"
+                                      : isServiceReportPending
                                       ? "bg-[#FAEEDA] border-[#DAF0BE]"
                                       : hasSubmittedOfficialReceipt &&
                                         !isServiceReportAvailable
@@ -6016,9 +6026,15 @@ export default function ClientPortalPage() {
                             aria-hidden="true"
                           />
                           ) : projectDetails.status === "Ongoing" &&
-                            isServiceReportPending ? (
+                            (isAwaitingServiceReport ||
+                              isServiceReportPending) ? (
                             <Clock
-                              className="mr-2 mt-0.5 h-4 w-4 shrink-0 text-[#5D7A45]"
+                              className={cn(
+                                "mr-2 mt-0.5 h-4 w-4 shrink-0",
+                                isAwaitingServiceReport
+                                  ? "text-blue-700"
+                                  : "text-[#5D7A45]",
+                              )}
                               aria-hidden="true"
                             />
                           ) : projectDetails.status === "Ongoing" &&
@@ -6125,10 +6141,19 @@ export default function ClientPortalPage() {
                             )
                           ) : projectDetails.status === "Ongoing" ? (
                             <>
-                              <p className="text-xs font-semibold text-green-900 leading-none">
+                              <p
+                                className={cn(
+                                  "text-xs font-semibold leading-none",
+                                  isAwaitingServiceReport
+                                    ? "text-blue-900"
+                                    : "text-green-900",
+                                )}
+                              >
                                 {isServiceReportAvailable
                                   ? "Service Report Available"
-                                  : isServiceReportPending
+                                  : isAwaitingServiceReport
+                                    ? "Charge Slip Settled! Awaiting Service Report"
+                                    : isServiceReportPending
                                     ? "Service Report Pending"
                                     : hasSubmittedOfficialReceipt
                                       ? "Official Receipt Submitted"
@@ -6141,10 +6166,19 @@ export default function ClientPortalPage() {
                                             ? "Sample Information Submitted!"
                                             : "Project Approved"}
                               </p>
-                              <p className="text-xs text-green-700 leading-relaxed">
+                              <p
+                                className={cn(
+                                  "text-xs leading-relaxed",
+                                  isAwaitingServiceReport
+                                    ? "text-blue-700"
+                                    : "text-green-700",
+                                )}
+                              >
                                 {isServiceReportAvailable
                                   ? "You can now view and download your Service Report."
-                                  : isServiceReportPending
+                                  : isAwaitingServiceReport
+                                    ? "Your payment has been confirmed. Please wait while the admin prepares and uploads your Service Report. You will be notified once it is available on your dashboard."
+                                    : isServiceReportPending
                                     ? "Please wait for the administrator to validate your Official Receipt (OR) and update your Charge Slip status. Once your payment status is marked as Paid, you will be able to view and download your Service Report."
                                     : hasSubmittedOfficialReceipt
                                       ? "Please wait for the administrator to validate your receipt and update your Charge Slip status."

@@ -5947,6 +5947,17 @@ export default function ClientPortalPage() {
                             className="mr-2 mt-0.5 h-4 w-4 shrink-0 text-[#9A3412]"
                             aria-hidden="true"
                           />
+                        ) : projectDetails.status === "Ongoing" &&
+                          !isServiceReportAvailable &&
+                          !isServiceReportPending &&
+                          !hasSubmittedOfficialReceipt &&
+                          !isChargeSlipReceived &&
+                          areProjectAndClientIdsAvailable &&
+                          isProjectAndTeamApproved ? (
+                          <CheckCircle2
+                            className="mr-2 mt-0.5 h-4 w-4 shrink-0 text-[#5D7A45]"
+                            aria-hidden="true"
+                          />
                         ) : projectDetails.status === "Ongoing" ? (
                           <Info
                             className="mr-2 mt-0.5 h-4 w-4 shrink-0 text-[#5D7A45]"

@@ -5239,23 +5239,30 @@ export default function ClientPortalPage() {
                             {project.title || "Untitled Project"}
                           </p>
                           {isReferenceSidebarClient && (
-                            <span className="text-xs text-slate-500">
-                              {displayProjectId && (
-                                <>
-                                  <span className="font-mono">
-                                    {displayProjectId}
-                                  </span>
-                                  <span className="mx-1">·</span>
-                                </>
+                            <div className="flex min-w-0 items-center justify-between gap-2">
+                              <span className="min-w-0 truncate text-xs text-slate-500">
+                                {displayProjectId && (
+                                  <>
+                                    <span className="font-mono">
+                                      {displayProjectId}
+                                    </span>
+                                    <span className="mx-1">·</span>
+                                  </>
+                                )}
+                                {docs?.loading
+                                  ? "Loading documents…"
+                                  : `${totalDocumentCount} ${
+                                      totalDocumentCount === 1
+                                        ? "document"
+                                        : "documents"
+                                    }`}
+                              </span>
+                              {project.status === "Ongoing" && (
+                                <span className="inline-flex shrink-0 items-center rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[10px] font-medium text-blue-700">
+                                  Ongoing
+                                </span>
                               )}
-                              {docs?.loading
-                                ? "Loading documents…"
-                                : `${totalDocumentCount} ${
-                                    totalDocumentCount === 1
-                                      ? "document"
-                                      : "documents"
-                                  }`}
-                            </span>
+                            </div>
                           )}
                         </div>
                       </div>

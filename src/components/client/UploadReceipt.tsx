@@ -1048,10 +1048,15 @@ export default function UploadReceipt({
             className={cn(
               "flex items-center gap-1.5 text-xs font-bold text-emerald-600 bg-white hover:bg-emerald-600 hover:text-white border border-emerald-500 rounded-full px-3 py-1 transition-all shrink-0 disabled:opacity-50",
               referenceClientDesign &&
-                "h-10 rounded-lg px-3.5 hover:bg-emerald-50 hover:text-emerald-700",
+                "h-9 rounded-lg border-emerald-600 bg-emerald-600 px-4 text-sm font-semibold text-white hover:border-emerald-700 hover:bg-emerald-700 hover:text-white",
             )}
           >
-            <Paperclip className="h-3.5 w-3.5" />
+            <Paperclip
+              className={cn(
+                "h-3.5 w-3.5",
+                referenceClientDesign && "h-4 w-4",
+              )}
+            />
             Upload Receipt
           </button>
           {!hasChargeSlip && (

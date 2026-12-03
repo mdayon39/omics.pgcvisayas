@@ -3889,14 +3889,18 @@ export default function ClientPortalPage() {
     : undefined;
   const hasUploadedServiceReport =
     (workflowProjectDocuments?.serviceReports?.length ?? 0) > 0;
-  const hasValidatedSettledChargeSlip =
+  const hasSettledChargeSlip =
     workflowProjectDocuments?.chargeSlips?.some(
-      (chargeSlip) =>
-        chargeSlip.orStatus === "Validated" &&
-        ["paid", "waived"].includes((chargeSlip.status ?? "").toLowerCase()),
+      (chargeSlip) => {
+        const status = (chargeSlip.status ?? "").toLowerCase();
+        return (
+          status === "paid" ||
+          (status === "waived" && chargeSlip.orStatus === "Validated")
+        );
+      },
     ) ?? false;
   const isServiceReportAvailable =
-    hasUploadedServiceReport && hasValidatedSettledChargeSlip;
+    hasUploadedServiceReport && hasSettledChargeSlip;
   const hasClientOpenedServiceReport =
     workflowProjectDocuments?.serviceReports?.some(
       (report) => report.status === "received",

@@ -399,9 +399,26 @@ export default function DownloadForms({
               {referenceClientDesign ? (
                 <>
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-semibold leading-5 text-slate-900">
-                      {form.label}
-                    </h3>
+                    {loading || error || !url ? (
+                      <h3 className="text-sm font-semibold leading-5 text-slate-900">
+                        {form.label}
+                      </h3>
+                    ) : (
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${form.label} PDF`}
+                        className="inline-flex max-w-full items-center gap-2 rounded-lg bg-[#fff1ed] px-3 py-2 text-sm font-semibold leading-5 text-[#a62d1d] transition-colors hover:bg-[#ffe4d6]"
+                      >
+                        {isDownloading ? (
+                          <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+                        ) : (
+                          <Eye className="h-4 w-4 shrink-0" />
+                        )}
+                        <span className="truncate">{form.label}</span>
+                      </a>
+                    )}
                     <div className="mt-1 flex flex-wrap items-center gap-2">
                       <p className="text-xs leading-5 text-slate-600">
                         {form.portalDescription}
@@ -417,28 +434,7 @@ export default function DownloadForms({
                     <span className="shrink-0 text-[10px] font-medium text-red-500">
                       Unavailable
                     </span>
-                  ) : (
-                    <a
-                      href={url || "#"}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => {
-                        if (!url) e.preventDefault();
-                      }}
-                      aria-label={`View ${form.label}`}
-                      className={cn(
-                        "inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-[#ef9d91] px-4 text-xs font-semibold text-[#a62d1d] transition-colors hover:bg-red-50",
-                        !url && "pointer-events-none opacity-50",
-                      )}
-                    >
-                      {isDownloading ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      ) : (
-                        <Eye className="h-4 w-4" />
-                      )}
-                      View
-                    </a>
-                  )}
+                  ) : null}
                 </>
               ) : (
                 <>

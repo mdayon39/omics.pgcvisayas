@@ -5941,7 +5941,9 @@ export default function ClientPortalPage() {
                                 projectDetails.status === "Pending Approval"
                                   ? "bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200"
                                   : projectDetails.status === "Ongoing"
-                                    ? isChargeSlipReceived &&
+                                    ? isServiceReportPending
+                                      ? "bg-[#FAEEDA] border-[#DAF0BE]"
+                                      : isChargeSlipReceived &&
                                       !hasSubmittedOfficialReceipt &&
                                       !isServiceReportPending &&
                                       !isServiceReportAvailable
@@ -5970,6 +5972,12 @@ export default function ClientPortalPage() {
                             className="mr-2 mt-0.5 h-4 w-4 shrink-0 text-[#9A3412]"
                             aria-hidden="true"
                           />
+                          ) : projectDetails.status === "Ongoing" &&
+                            isServiceReportPending ? (
+                            <Clock
+                              className="mr-2 mt-0.5 h-4 w-4 shrink-0 text-[#5D7A45]"
+                              aria-hidden="true"
+                            />
                           ) : projectDetails.status === "Ongoing" &&
                             isServiceReportAvailable ? (
                             <Download

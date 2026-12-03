@@ -5943,6 +5943,9 @@ export default function ClientPortalPage() {
                                   : projectDetails.status === "Ongoing"
                                     ? isServiceReportPending
                                       ? "bg-[#FAEEDA] border-[#DAF0BE]"
+                                      : hasSubmittedOfficialReceipt &&
+                                        !isServiceReportAvailable
+                                      ? "bg-[#FAEEDA] border-[#DAF0BE]"
                                       : isChargeSlipReceived &&
                                       !hasSubmittedOfficialReceipt &&
                                       !isServiceReportPending &&

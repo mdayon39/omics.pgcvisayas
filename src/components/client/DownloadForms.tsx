@@ -560,9 +560,9 @@ export default function DownloadForms({
                                     ? `${(f.size / (1024 * 1024)).toFixed(1)} MB`
                                     : `${(f.size / 1024).toFixed(1)} KB`
                                   : "—"}{" "}
-                                ·{" "}
-                                {f.acknowledgedByAdmin ? (
+                                {f.acknowledgedByAdmin && (
                                   <>
+                                    {" · "}
                                     <span className="rounded-sm bg-yellow-300 px-1 py-0.5 text-slate-800 box-decoration-clone">
                                       Acknowledged
                                     </span>
@@ -574,8 +574,6 @@ export default function DownloadForms({
                                         )
                                       : "—"}
                                   </>
-                                ) : (
-                                  "Submitted"
                                 )}
                                 {form.formKey === "ssf" &&
                                   f.plannedSampleSubmissionDate && (
@@ -597,6 +595,12 @@ export default function DownloadForms({
                             )}
                           </span>
                         </div>
+                        {referenceClientDesign && !f.acknowledgedByAdmin && (
+                          <span className="ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+                            <CheckCircle2 className="h-2.5 w-2.5" />
+                            Submitted
+                          </span>
+                        )}
                       </div>
                     </div>
                   ))}

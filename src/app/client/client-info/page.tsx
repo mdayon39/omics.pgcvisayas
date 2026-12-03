@@ -5261,7 +5261,7 @@ export default function ClientPortalPage() {
                                 project.status === "Completed") && (
                                 <span
                                   className={cn(
-                                    "inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-medium",
+                                    "mr-1.5 inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-medium",
                                     project.status === "Completed"
                                       ? "border-emerald-200 bg-[#E3F5EC] text-emerald-700"
                                       : "border-blue-200 bg-blue-50 text-blue-700",

@@ -609,6 +609,10 @@ export default function ClientPortalPage() {
   // ── UI state ──────────────────────────────────────────────────
   const [showProjectsList, setShowProjectsList] = useState(true);
   const [showInquiriesList, setShowInquiriesList] = useState(true);
+  const [showAllInquiries, setShowAllInquiries] = useState(false);
+  useEffect(() => {
+    setShowAllInquiries(false);
+  }, [inquiryIdParam]);
   // Load member expansion state from localStorage for persistence across refreshes
   const [expandedMembers, setExpandedMembers] = useState<Set<string>>(() => {
     if (typeof window !== "undefined") {
@@ -4868,6 +4872,16 @@ export default function ClientPortalPage() {
   //  Sidebar content (shared between desktop & mobile)
   // ────────────────────────────────────────────────────────────────
 
+  const inquiriesForSidebar = [...allInquiries].sort((a, b) => {
+    if (a.id === inquiryIdParam) return -1;
+    if (b.id === inquiryIdParam) return 1;
+    return 0;
+  });
+  const visibleInquiries =
+    allInquiries.length > 2 && !showAllInquiries
+      ? inquiriesForSidebar.filter((inquiry) => inquiry.id === inquiryIdParam)
+      : inquiriesForSidebar;
+
   const sidebarContent = (
     <div
       className={cn(
@@ -5057,7 +5071,7 @@ export default function ClientPortalPage() {
                   isReferenceSidebarClient && "ml-0 mt-1 space-y-1",
                 )}
               >
-                {allInquiries.map((inq) => {
+                {visibleInquiries.map((inq) => {
                   const isActive = inq.id === inquiryIdParam;
                   return (
                     <button
@@ -5158,6 +5172,19 @@ export default function ClientPortalPage() {
                     </button>
                   );
                 })}
+                {allInquiries.length > 2 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllInquiries((showing) => !showing)}
+                    aria-expanded={showAllInquiries}
+                    className={cn(
+                      "w-full px-3 py-1.5 text-left text-xs font-medium text-[#166FB5] hover:underline",
+                      isReferenceSidebarClient && "px-2.5",
+                    )}
+                  >
+                    {showAllInquiries ? "See less" : "See more"}
+                  </button>
+                )}
                 {isReferenceSidebarClient && allInquiries.length === 0 && (
                   <p className="px-3 py-2 text-xs text-slate-500">
                     No inquiries yet

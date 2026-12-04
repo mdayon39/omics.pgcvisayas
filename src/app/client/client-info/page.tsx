@@ -4878,7 +4878,7 @@ export default function ClientPortalPage() {
     return 0;
   });
   const visibleInquiries =
-    allInquiries.length > 2 && !showAllInquiries
+    allInquiries.length > 1 && !showAllInquiries
       ? inquiriesForSidebar.filter((inquiry) => inquiry.id === inquiryIdParam)
       : inquiriesForSidebar;
 
@@ -5172,7 +5172,7 @@ export default function ClientPortalPage() {
                     </button>
                   );
                 })}
-                {allInquiries.length > 2 && (
+                {allInquiries.length > 1 && (
                   <button
                     type="button"
                     onClick={() => setShowAllInquiries((showing) => !showing)}

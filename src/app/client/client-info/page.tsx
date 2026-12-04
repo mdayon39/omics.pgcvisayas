@@ -4036,7 +4036,9 @@ export default function ClientPortalPage() {
     !hasIssuedProjectId &&
     !hasIssuedClientId;
   const isServiceReportPending =
-    hasUploadedServiceReport && !isServiceReportAvailable;
+    hasUploadedServiceReport &&
+    hasSubmittedOfficialReceipt &&
+    !isServiceReportAvailable;
 
   useEffect(() => {
     if (

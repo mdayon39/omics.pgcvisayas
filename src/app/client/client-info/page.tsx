@@ -609,7 +609,6 @@ export default function ClientPortalPage() {
   // ── UI state ──────────────────────────────────────────────────
   const [showProjectsList, setShowProjectsList] = useState(true);
   const [showInquiriesList, setShowInquiriesList] = useState(true);
-  const [showAllInquiries, setShowAllInquiries] = useState(false);
   const [
     isProjectInquiryPersonalInfoExpanded,
     setIsProjectInquiryPersonalInfoExpanded,
@@ -619,7 +618,6 @@ export default function ClientPortalPage() {
     setIsProjectInquiryQuotationDetailsExpanded,
   ] = useState(false);
   useEffect(() => {
-    setShowAllInquiries(false);
     setIsProjectInquiryPersonalInfoExpanded(false);
     setIsProjectInquiryQuotationDetailsExpanded(false);
   }, [inquiryIdParam]);
@@ -4894,10 +4892,7 @@ export default function ClientPortalPage() {
       if (b.id === inquiryIdParam) return 1;
       return 0;
     });
-  const visibleInquiries =
-    allInquiries.length > 1 && !showAllInquiries
-      ? inquiriesForSidebar.filter((inquiry) => inquiry.id === inquiryIdParam)
-      : inquiriesForSidebar;
+  const visibleInquiries = inquiriesForSidebar;
   const quotationRequestDetailRows = currentInquiry
     ? [
         {
@@ -5372,21 +5367,6 @@ export default function ClientPortalPage() {
                     </button>
                   );
                 })}
-                {(isApprovedClientInquiry
-                  ? inquiriesForSidebar.length > 0
-                  : allInquiries.length > 1) && (
-                  <button
-                    type="button"
-                    onClick={() => setShowAllInquiries((showing) => !showing)}
-                    aria-expanded={showAllInquiries}
-                    className={cn(
-                      "w-full px-3 py-1.5 text-left text-xs font-medium text-[#166FB5] hover:underline",
-                      isReferenceSidebarClient && "px-2.5",
-                    )}
-                  >
-                    {showAllInquiries ? "See less" : "See more"}
-                  </button>
-                )}
                 {isReferenceSidebarClient && allInquiries.length === 0 && (
                   <p className="px-3 py-2 text-xs text-slate-500">
                     No inquiries yet
@@ -7042,7 +7022,9 @@ export default function ClientPortalPage() {
 
                     </div>
                   )}
-                  {inquiryDetailsPanel}
+                  {(!activeDocPanel ||
+                    activeDocPanel === `${selectedProjectPid}:projectMembers`) &&
+                    inquiryDetailsPanel}
 
                   {/* ── Submit for Approval Button ─────────── */}
                   {shouldShowProjectAndMemberDetails &&

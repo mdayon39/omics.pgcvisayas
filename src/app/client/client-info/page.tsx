@@ -609,6 +609,7 @@ export default function ClientPortalPage() {
   // ── UI state ──────────────────────────────────────────────────
   const [showProjectsList, setShowProjectsList] = useState(true);
   const [showInquiriesList, setShowInquiriesList] = useState(true);
+  const [showAllInquiries, setShowAllInquiries] = useState(false);
   const [
     isProjectInquiryPersonalInfoExpanded,
     setIsProjectInquiryPersonalInfoExpanded,
@@ -620,6 +621,7 @@ export default function ClientPortalPage() {
   useEffect(() => {
     setIsProjectInquiryPersonalInfoExpanded(false);
     setIsProjectInquiryQuotationDetailsExpanded(false);
+    setShowAllInquiries(false);
   }, [inquiryIdParam]);
   // Load member expansion state from localStorage for persistence across refreshes
   const [expandedMembers, setExpandedMembers] = useState<Set<string>>(() => {
@@ -4930,13 +4932,14 @@ export default function ClientPortalPage() {
   // ────────────────────────────────────────────────────────────────
 
   const inquiriesForSidebar = [...allInquiries]
-    .filter((inquiry) => inquiry.status !== "Approved Client")
-    .sort((a, b) => {
-      if (a.id === inquiryIdParam) return -1;
-      if (b.id === inquiryIdParam) return 1;
-      return 0;
-    });
-  const visibleInquiries = inquiriesForSidebar;
+    .filter(
+      (inquiry) =>
+        inquiry.status !== "Approved Client" &&
+        inquiry.status !== "Quotation Only",
+    )
+  const visibleInquiries = showAllInquiries
+    ? inquiriesForSidebar
+    : inquiriesForSidebar.filter((inquiry) => inquiry.id === inquiryIdParam);
   const quotationRequestDetailRows = currentInquiry
     ? [
         {
@@ -5516,6 +5519,27 @@ export default function ClientPortalPage() {
                     No inquiries yet
                   </p>
                 )}
+                {showAllInquiries
+                  ? inquiriesForSidebar.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setShowAllInquiries(false)}
+                        className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-[#166FB5] hover:text-[#0F5189]"
+                      >
+                        Show less
+                        <ChevronDown className="h-3 w-3 rotate-180" />
+                      </button>
+                    )
+                  : inquiriesForSidebar.length > visibleInquiries.length && (
+                      <button
+                        type="button"
+                        onClick={() => setShowAllInquiries(true)}
+                        className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium text-[#166FB5] hover:text-[#0F5189]"
+                      >
+                        Show more
+                        <ChevronDown className="h-3 w-3" />
+                      </button>
+                    )}
               </div>
             )}
           </div>

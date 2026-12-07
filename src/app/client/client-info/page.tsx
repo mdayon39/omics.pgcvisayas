@@ -3047,6 +3047,7 @@ export default function ClientPortalPage() {
 
     // User explicitly picked a project — clear the workspace lock
     userWantsWorkspaceRef.current = false;
+    pendingInitHandledRef.current = project.inquiryId || inquiryIdParam;
 
     // Simply update selection state - the useEffect will handle merging all state
     setSelectedProjectPid(project.pid || "");
@@ -8282,7 +8283,7 @@ export default function ClientPortalPage() {
 
                     {/* Welcome & Status Header */}
                     <div
-                      hidden={Boolean(selectedProjectPid)}
+                      hidden={Boolean(selectedProjectPid || projectDetails)}
                       className={cn(
                         "bg-white rounded-2xl px-5 py-4 shadow-sm border border-slate-100 relative overflow-hidden",
                         isReferenceSidebarClient &&

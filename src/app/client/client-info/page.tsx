@@ -4936,7 +4936,7 @@ export default function ClientPortalPage() {
       (inquiry) =>
         inquiry.status !== "Approved Client" &&
         inquiry.status !== "Quotation Only",
-    )
+    );
   const visibleInquiries = showAllInquiries
     ? inquiriesForSidebar
     : inquiriesForSidebar.filter((inquiry) => inquiry.id === inquiryIdParam);

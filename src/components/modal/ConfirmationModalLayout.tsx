@@ -43,9 +43,9 @@ export default function ConfirmationModalLayout({
   return (
     <Dialog open={open} onOpenChange={onCancel}>
       <DialogContent
-        className={`gap-0 overflow-hidden rounded-2xl border border-slate-200 bg-white p-0 shadow-2xl ${className}`}
+        className={`flex max-h-[90vh] flex-col gap-0 overflow-hidden rounded-2xl border border-slate-200 bg-white p-0 shadow-2xl ${className}`}
       >
-        <DialogHeader className="border-b border-slate-200 px-5 py-4 pr-12">
+        <DialogHeader className="shrink-0 border-b border-slate-200 px-5 py-4 pr-12">
           <div className="flex items-start gap-3">
             {headerIcon && (
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet-100 bg-violet-100">
@@ -63,9 +63,11 @@ export default function ConfirmationModalLayout({
           </div>
         </DialogHeader>
         {/* Custom content (e.g., summary, form, etc.) */}
-        <div className="px-5 py-4">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
+          {children}
+        </div>
         {/* Action buttons with loading state */}
-        <DialogFooter className="flex-row justify-end gap-3 border-t border-slate-200 bg-slate-50 px-5 py-3">
+        <DialogFooter className="shrink-0 flex-row justify-end gap-3 border-t border-slate-200 bg-slate-50 px-5 py-3">
           <Button
             variant="outline"
             onClick={onCancel}

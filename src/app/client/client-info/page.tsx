@@ -8669,7 +8669,8 @@ export default function ClientPortalPage() {
                         {/* Messages / Communications (Floating) — rendered globally below */}
 
                         {/* Quotation Request Details (previously Inquiry Details Summary) */}
-                        {currentInquiry && (
+                        {currentInquiry &&
+                          currentInquiry.status !== "Approved Client" && (
                           <div
                             className={cn(
                               "bg-amber-50/70 border border-amber-100 rounded-xl px-4 py-3",
@@ -8717,7 +8718,6 @@ export default function ClientPortalPage() {
                                 disabled={
                                   currentInquiry.status === "Cancelled" ||
                                   currentInquiry.status === "Quotation Only" ||
-                                  currentInquiry.status === "Approved Client" ||
                                   cancelInquirySubmitting
                                 }
                                 className={cn(
@@ -8731,9 +8731,7 @@ export default function ClientPortalPage() {
                                   isReferenceSidebarClient &&
                                     (currentInquiry.status === "Cancelled" ||
                                       currentInquiry.status ===
-                                        "Quotation Only" ||
-                                      currentInquiry.status ===
-                                        "Approved Client") &&
+                                        "Quotation Only") &&
                                     "border-dashed",
                                 )}
                               >
@@ -8741,8 +8739,7 @@ export default function ClientPortalPage() {
                               </Button>
                             </div>
                             {(currentInquiry.status === "Cancelled" ||
-                              currentInquiry.status === "Quotation Only" ||
-                              currentInquiry.status === "Approved Client") && (
+                              currentInquiry.status === "Quotation Only") && (
                               <p
                                 className={cn(
                                   "text-[11px] text-amber-700 mt-1.5",

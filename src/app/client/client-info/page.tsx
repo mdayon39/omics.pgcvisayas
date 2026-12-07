@@ -4937,9 +4937,25 @@ export default function ClientPortalPage() {
         inquiry.status !== "Approved Client" &&
         inquiry.status !== "Quotation Only",
     );
+  const defaultInquiryStatuses = [
+    "Pending",
+    "Ongoing Quotation",
+    "In Progress",
+  ];
+  const currentOrLatestActiveInquiry =
+    inquiriesForSidebar.find(
+      (inquiry) =>
+        inquiry.id === inquiryIdParam &&
+        defaultInquiryStatuses.includes(inquiry.status),
+    ) ??
+    inquiriesForSidebar.find((inquiry) =>
+      defaultInquiryStatuses.includes(inquiry.status),
+    );
   const visibleInquiries = showAllInquiries
     ? inquiriesForSidebar
-    : inquiriesForSidebar.filter((inquiry) => inquiry.id === inquiryIdParam);
+    : currentOrLatestActiveInquiry
+      ? [currentOrLatestActiveInquiry]
+      : [];
   const quotationRequestDetailRows = currentInquiry
     ? [
         {

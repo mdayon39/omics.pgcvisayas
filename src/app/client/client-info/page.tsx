@@ -8282,6 +8282,7 @@ export default function ClientPortalPage() {
 
                     {/* Welcome & Status Header */}
                     <div
+                      hidden={Boolean(selectedProjectPid)}
                       className={cn(
                         "bg-white rounded-2xl px-5 py-4 shadow-sm border border-slate-100 relative overflow-hidden",
                         isReferenceSidebarClient &&

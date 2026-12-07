@@ -610,8 +610,18 @@ export default function ClientPortalPage() {
   const [showProjectsList, setShowProjectsList] = useState(true);
   const [showInquiriesList, setShowInquiriesList] = useState(true);
   const [showAllInquiries, setShowAllInquiries] = useState(false);
+  const [
+    isProjectInquiryPersonalInfoExpanded,
+    setIsProjectInquiryPersonalInfoExpanded,
+  ] = useState(false);
+  const [
+    isProjectInquiryQuotationDetailsExpanded,
+    setIsProjectInquiryQuotationDetailsExpanded,
+  ] = useState(false);
   useEffect(() => {
     setShowAllInquiries(false);
+    setIsProjectInquiryPersonalInfoExpanded(false);
+    setIsProjectInquiryQuotationDetailsExpanded(false);
   }, [inquiryIdParam]);
   // Load member expansion state from localStorage for persistence across refreshes
   const [expandedMembers, setExpandedMembers] = useState<Set<string>>(() => {
@@ -4872,15 +4882,121 @@ export default function ClientPortalPage() {
   //  Sidebar content (shared between desktop & mobile)
   // ────────────────────────────────────────────────────────────────
 
-  const inquiriesForSidebar = [...allInquiries].sort((a, b) => {
-    if (a.id === inquiryIdParam) return -1;
-    if (b.id === inquiryIdParam) return 1;
-    return 0;
-  });
+  const isApprovedClientInquiry =
+    currentInquiry?.status === "Approved Client";
+  const inquiriesForSidebar = [...allInquiries]
+    .filter(
+      (inquiry) =>
+        !isApprovedClientInquiry || inquiry.id !== inquiryIdParam,
+    )
+    .sort((a, b) => {
+      if (a.id === inquiryIdParam) return -1;
+      if (b.id === inquiryIdParam) return 1;
+      return 0;
+    });
   const visibleInquiries =
     allInquiries.length > 1 && !showAllInquiries
       ? inquiriesForSidebar.filter((inquiry) => inquiry.id === inquiryIdParam)
       : inquiriesForSidebar;
+  const quotationRequestDetailRows = currentInquiry
+    ? [
+        {
+          label: "Service Type",
+          value: formatServiceType(currentInquiry.serviceType),
+        },
+        {
+          label: "Species",
+          value: currentInquiry.species
+            ? currentInquiry.otherSpecies
+              ? `${currentInquiry.species}: ${currentInquiry.otherSpecies}`
+              : currentInquiry.species
+            : "",
+        },
+        {
+          label: "Research Overview",
+          value: currentInquiry.researchOverview ?? "",
+        },
+        {
+          label: "Sample Count",
+          value: currentInquiry.sampleCount?.toString() ?? "",
+        },
+        {
+          label: "Workflow",
+          value: formatWorkflowType(currentInquiry.workflowType),
+        },
+        {
+          label: "Bioinformatics Options",
+          value:
+            currentInquiry.bioinfoOptions
+              ?.map(formatBioinfoOption)
+              .join(", ") ?? "",
+        },
+        ...flattenBioinformaticsDetails(
+          currentInquiry.bioinformaticsDetails,
+        ).map((row) => ({
+          label: row.key.replace(/([A-Z])/g, " $1").replace(/[-_]/g, " "),
+          value: row.value,
+        })),
+        {
+          label: "Methodology File",
+          value: currentInquiry.methodologyFileUrl ?? "",
+        },
+        {
+          label: "Individual Assay Details",
+          value: currentInquiry.individualAssayDetails ?? "",
+        },
+        {
+          label: "Workflows",
+          value: currentInquiry.workflows?.join(", ") ?? "",
+        },
+        {
+          label: "Molecular Services Budget",
+          value: currentInquiry.molecularServicesBudget ?? "",
+        },
+        {
+          label: "Planned Sample Count",
+          value: currentInquiry.plannedSampleCount ?? "",
+        },
+        {
+          label: "Retail Items",
+          value: currentInquiry.retailItems?.join(", ") ?? "",
+        },
+        {
+          label: "Retail Item Details",
+          value: Object.entries(currentInquiry.retailItemDetails ?? {})
+            .map(([item, details]) => `${item}: ${details}`)
+            .join(", "),
+        },
+        {
+          label: "Additional Information",
+          value: currentInquiry.additionalInfo ?? "",
+        },
+        {
+          label: "Project Background",
+          value: currentInquiry.projectBackground ?? "",
+        },
+        {
+          label: "Project Budget",
+          value: currentInquiry.projectBudget ?? "",
+        },
+        {
+          label: "Training Programs",
+          value: currentInquiry.trainingPrograms?.join(", ") ?? "",
+        },
+        {
+          label: "Specific Training Need",
+          value: currentInquiry.specificTrainingNeed ?? "",
+        },
+        {
+          label: "Target Training Date",
+          value: currentInquiry.targetTrainingDate ?? "",
+        },
+        {
+          label: "Number of Participants",
+          value: currentInquiry.numberOfParticipants?.toString() ?? "",
+        },
+      ].filter((row) => row.value.trim().length > 0 && row.value !== "—")
+    : [];
 
   const sidebarContent = (
     <div
@@ -5172,7 +5288,9 @@ export default function ClientPortalPage() {
                     </button>
                   );
                 })}
-                {allInquiries.length > 1 && (
+                {(isApprovedClientInquiry
+                  ? inquiriesForSidebar.length > 0
+                  : allInquiries.length > 1) && (
                   <button
                     type="button"
                     onClick={() => setShowAllInquiries((showing) => !showing)}
@@ -6837,6 +6955,120 @@ export default function ClientPortalPage() {
                         </div>
                       </div>
                     )}
+
+                    {isApprovedClientInquiry &&
+                      (!portalFeatures.hidePersonalInformation ||
+                        !portalFeatures.hideQuotationRequestDetails) && (
+                        <div className="space-y-3 border-t border-slate-200 pt-4">
+                          <h3 className="text-sm font-bold text-slate-800">
+                            Inquiry Details
+                          </h3>
+
+                          {!portalFeatures.hidePersonalInformation && (
+                            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setIsProjectInquiryPersonalInfoExpanded(
+                                    (expanded) => !expanded,
+                                  )
+                                }
+                                className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
+                                aria-expanded={
+                                  isProjectInquiryPersonalInfoExpanded
+                                }
+                              >
+                                <span className="text-sm font-semibold text-slate-800">
+                                  Personal Information
+                                </span>
+                                {isProjectInquiryPersonalInfoExpanded ? (
+                                  <ChevronDown className="h-4 w-4 text-slate-400" />
+                                ) : (
+                                  <ChevronRight className="h-4 w-4 text-slate-400" />
+                                )}
+                              </button>
+                              {isProjectInquiryPersonalInfoExpanded && (
+                                <div className="grid grid-cols-1 gap-4 border-t border-slate-100 px-4 py-4 sm:grid-cols-2">
+                                  {[
+                                    {
+                                      label: "Full Name",
+                                      value: currentInquiry?.name,
+                                    },
+                                    {
+                                      label: "Email Address",
+                                      value: currentInquiry?.email,
+                                    },
+                                    {
+                                      label: "Designation / Title",
+                                      value: currentInquiry?.designation,
+                                    },
+                                    {
+                                      label: "Institution / Affiliation",
+                                      value: currentInquiry?.affiliation,
+                                    },
+                                  ].map((field) => (
+                                    <div key={field.label} className="min-w-0">
+                                      <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                                        {field.label}
+                                      </p>
+                                      <p className="mt-1 break-words text-sm font-medium text-slate-800">
+                                        {field.value || "—"}
+                                      </p>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          )}
+
+                          {!portalFeatures.hideQuotationRequestDetails && (
+                            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setIsProjectInquiryQuotationDetailsExpanded(
+                                    (expanded) => !expanded,
+                                  )
+                                }
+                                className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
+                                aria-expanded={
+                                  isProjectInquiryQuotationDetailsExpanded
+                                }
+                              >
+                                <span className="text-sm font-semibold text-slate-800">
+                                  Quotation Request Details
+                                </span>
+                                {isProjectInquiryQuotationDetailsExpanded ? (
+                                  <ChevronDown className="h-4 w-4 text-slate-400" />
+                                ) : (
+                                  <ChevronRight className="h-4 w-4 text-slate-400" />
+                                )}
+                              </button>
+                              {isProjectInquiryQuotationDetailsExpanded && (
+                                <div className="grid grid-cols-1 gap-4 border-t border-slate-100 px-4 py-4 sm:grid-cols-2">
+                                  {quotationRequestDetailRows.map((row) => (
+                                    <div
+                                      key={row.label}
+                                      className={cn(
+                                        "min-w-0",
+                                        row.label === "Research Overview" &&
+                                          "sm:col-span-2",
+                                      )}
+                                    >
+                                      <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                                        {row.label}
+                                      </p>
+                                      <p className="mt-1 whitespace-pre-wrap break-words text-sm text-slate-800">
+                                        {row.value}
+                                      </p>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      )}
 
                     </div>
                   )}
@@ -8581,6 +8813,7 @@ export default function ClientPortalPage() {
                         )}
 
                         {currentInquiry &&
+                          currentInquiry.status !== "Approved Client" &&
                           !portalFeatures.hideQuotationRequestDetails && (
                           <div
                             className={cn(
@@ -10307,6 +10540,7 @@ export default function ClientPortalPage() {
 
                         {/* Personal Information of Submitter */}
                         {currentInquiry &&
+                          currentInquiry.status !== "Approved Client" &&
                           !portalFeatures.hidePersonalInformation && (
                           <div
                             className={cn(

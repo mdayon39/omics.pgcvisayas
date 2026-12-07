@@ -883,8 +883,9 @@ export default function ClientPortalPage() {
   // When the user explicitly navigates to the workspace view (by clicking a pending
   // inquiry item), block auto-project-selection until they actively pick a project.
   const userWantsWorkspaceRef = useRef(false);
-  // Prevent auto-redirect from overriding manual inquiry selection.
+  // Prevent auto-redirect from overriding manual inquiry or project selection.
   const userSelectedInquiryRef = useRef(false);
+  const serviceReportInquiryRedirectHandledRef = useRef(false);
   // Ensure we only apply the default inquiry redirect once after login.
   const autoInquiryRedirectHandledRef = useRef(false);
   // Ensure the pid-based inquiry correction only fires once per load.
@@ -1348,7 +1349,6 @@ export default function ClientPortalPage() {
       params.set("email", emailParam);
       params.set("inquiryId", targetProject.inquiryId);
       params.set("pid", pidParam);
-      userSelectedInquiryRef.current = true;
       autoInquiryRedirectHandledRef.current = true;
       router.replace(`/client/client-info?${params.toString()}`);
     }
@@ -3047,6 +3047,7 @@ export default function ClientPortalPage() {
     console.log("Selecting project:", project.pid);
 
     // User explicitly picked a project — clear the workspace lock
+    userSelectedInquiryRef.current = true;
     userWantsWorkspaceRef.current = false;
     pendingInitHandledRef.current = project.inquiryId || inquiryIdParam;
 
@@ -3931,6 +3932,50 @@ export default function ClientPortalPage() {
     ) ?? false;
   const isServiceReportReceived =
     isServiceReportAvailable && hasClientOpenedServiceReport;
+
+  useEffect(() => {
+    if (
+      serviceReportInquiryRedirectHandledRef.current ||
+      !isServiceReportReceived ||
+      !pidParam ||
+      userSelectedInquiryRef.current ||
+      allInquiries.length === 0
+    ) {
+      return;
+    }
+
+    const activeInquiry = allInquiries.find((inquiry) =>
+      ["Pending", "Ongoing Quotation", "In Progress"].includes(inquiry.status),
+    );
+    if (!activeInquiry) return;
+    if (activeInquiry.id === inquiryIdParam) {
+      serviceReportInquiryRedirectHandledRef.current = true;
+      return;
+    }
+
+    serviceReportInquiryRedirectHandledRef.current = true;
+    userSelectedInquiryRef.current = true;
+    userWantsWorkspaceRef.current = true;
+    setExpandedProjectDocs(new Set());
+    setExpandedDocSections(new Set());
+    setActiveDocPanel(null);
+    setIsProjectInfoExpanded(false);
+    setExpandedMembers(new Set());
+    setSelectedProjectPid(null);
+    setProjectDetails(null);
+
+    const params = new URLSearchParams();
+    if (emailParam) params.set("email", emailParam);
+    params.set("inquiryId", activeInquiry.id);
+    router.replace(`/client/client-info?${params.toString()}`);
+  }, [
+    allInquiries,
+    emailParam,
+    inquiryIdParam,
+    isServiceReportReceived,
+    pidParam,
+    router,
+  ]);
 
   const clientWorkflowSteps = useMemo(() => {
     const docs = workflowProjectPid

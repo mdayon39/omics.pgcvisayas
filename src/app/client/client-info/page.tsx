@@ -4880,13 +4880,8 @@ export default function ClientPortalPage() {
   //  Sidebar content (shared between desktop & mobile)
   // ────────────────────────────────────────────────────────────────
 
-  const isApprovedClientInquiry =
-    currentInquiry?.status === "Approved Client";
   const inquiriesForSidebar = [...allInquiries]
-    .filter(
-      (inquiry) =>
-        !isApprovedClientInquiry || inquiry.id !== inquiryIdParam,
-    )
+    .filter((inquiry) => inquiry.status !== "Approved Client")
     .sort((a, b) => {
       if (a.id === inquiryIdParam) return -1;
       if (b.id === inquiryIdParam) return 1;

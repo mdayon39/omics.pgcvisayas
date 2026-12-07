@@ -4997,6 +4997,95 @@ export default function ClientPortalPage() {
         },
       ].filter((row) => row.value.trim().length > 0 && row.value !== "—")
     : [];
+  const inquiryDetailsPanel = currentInquiry ? (
+    <div className="space-y-3 border-t border-slate-200 pt-4">
+      <h3 className="text-sm font-bold text-slate-800">Inquiry Details</h3>
+
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <button
+          type="button"
+          onClick={() =>
+            setIsProjectInquiryPersonalInfoExpanded((expanded) => !expanded)
+          }
+          className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
+          aria-expanded={isProjectInquiryPersonalInfoExpanded}
+        >
+          <span className="text-sm font-semibold text-slate-800">
+            Personal Information
+          </span>
+          {isProjectInquiryPersonalInfoExpanded ? (
+            <ChevronDown className="h-4 w-4 text-slate-400" />
+          ) : (
+            <ChevronRight className="h-4 w-4 text-slate-400" />
+          )}
+        </button>
+        {isProjectInquiryPersonalInfoExpanded && (
+          <div className="grid grid-cols-1 gap-4 border-t border-slate-100 px-4 py-4 sm:grid-cols-2">
+            {[
+              { label: "Full Name", value: currentInquiry.name },
+              { label: "Email Address", value: currentInquiry.email },
+              { label: "Designation / Title", value: currentInquiry.designation },
+              {
+                label: "Institution / Affiliation",
+                value: currentInquiry.affiliation,
+              },
+            ].map((field) => (
+              <div key={field.label} className="min-w-0">
+                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                  {field.label}
+                </p>
+                <p className="mt-1 break-words text-sm font-medium text-slate-800">
+                  {field.value || "—"}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <button
+          type="button"
+          onClick={() =>
+            setIsProjectInquiryQuotationDetailsExpanded(
+              (expanded) => !expanded,
+            )
+          }
+          className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
+          aria-expanded={isProjectInquiryQuotationDetailsExpanded}
+        >
+          <span className="text-sm font-semibold text-slate-800">
+            Quotation Request Details
+          </span>
+          {isProjectInquiryQuotationDetailsExpanded ? (
+            <ChevronDown className="h-4 w-4 text-slate-400" />
+          ) : (
+            <ChevronRight className="h-4 w-4 text-slate-400" />
+          )}
+        </button>
+        {isProjectInquiryQuotationDetailsExpanded && (
+          <div className="grid grid-cols-1 gap-4 border-t border-slate-100 px-4 py-4 sm:grid-cols-2">
+            {quotationRequestDetailRows.map((row) => (
+              <div
+                key={row.label}
+                className={cn(
+                  "min-w-0",
+                  row.label === "Research Overview" && "sm:col-span-2",
+                )}
+              >
+                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                  {row.label}
+                </p>
+                <p className="mt-1 whitespace-pre-wrap break-words text-sm text-slate-800">
+                  {row.value}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  ) : null;
 
   const sidebarContent = (
     <div
@@ -6956,122 +7045,9 @@ export default function ClientPortalPage() {
                       </div>
                     )}
 
-                    {currentInquiry &&
-                      (!portalFeatures.hidePersonalInformation ||
-                        !portalFeatures.hideQuotationRequestDetails) && (
-                        <div className="space-y-3 border-t border-slate-200 pt-4">
-                          <h3 className="text-sm font-bold text-slate-800">
-                            Inquiry Details
-                          </h3>
-
-                          {!portalFeatures.hidePersonalInformation && (
-                            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setIsProjectInquiryPersonalInfoExpanded(
-                                    (expanded) => !expanded,
-                                  )
-                                }
-                                className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
-                                aria-expanded={
-                                  isProjectInquiryPersonalInfoExpanded
-                                }
-                              >
-                                <span className="text-sm font-semibold text-slate-800">
-                                  Personal Information
-                                </span>
-                                {isProjectInquiryPersonalInfoExpanded ? (
-                                  <ChevronDown className="h-4 w-4 text-slate-400" />
-                                ) : (
-                                  <ChevronRight className="h-4 w-4 text-slate-400" />
-                                )}
-                              </button>
-                              {isProjectInquiryPersonalInfoExpanded && (
-                                <div className="grid grid-cols-1 gap-4 border-t border-slate-100 px-4 py-4 sm:grid-cols-2">
-                                  {[
-                                    {
-                                      label: "Full Name",
-                                      value: currentInquiry?.name,
-                                    },
-                                    {
-                                      label: "Email Address",
-                                      value: currentInquiry?.email,
-                                    },
-                                    {
-                                      label: "Designation / Title",
-                                      value: currentInquiry?.designation,
-                                    },
-                                    {
-                                      label: "Institution / Affiliation",
-                                      value: currentInquiry?.affiliation,
-                                    },
-                                  ].map((field) => (
-                                    <div key={field.label} className="min-w-0">
-                                      <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                                        {field.label}
-                                      </p>
-                                      <p className="mt-1 break-words text-sm font-medium text-slate-800">
-                                        {field.value || "—"}
-                                      </p>
-                                    </div>
-                                  ))}
-                                </div>
-                              )}
-                            </div>
-                          )}
-
-                          {!portalFeatures.hideQuotationRequestDetails && (
-                            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setIsProjectInquiryQuotationDetailsExpanded(
-                                    (expanded) => !expanded,
-                                  )
-                                }
-                                className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
-                                aria-expanded={
-                                  isProjectInquiryQuotationDetailsExpanded
-                                }
-                              >
-                                <span className="text-sm font-semibold text-slate-800">
-                                  Quotation Request Details
-                                </span>
-                                {isProjectInquiryQuotationDetailsExpanded ? (
-                                  <ChevronDown className="h-4 w-4 text-slate-400" />
-                                ) : (
-                                  <ChevronRight className="h-4 w-4 text-slate-400" />
-                                )}
-                              </button>
-                              {isProjectInquiryQuotationDetailsExpanded && (
-                                <div className="grid grid-cols-1 gap-4 border-t border-slate-100 px-4 py-4 sm:grid-cols-2">
-                                  {quotationRequestDetailRows.map((row) => (
-                                    <div
-                                      key={row.label}
-                                      className={cn(
-                                        "min-w-0",
-                                        row.label === "Research Overview" &&
-                                          "sm:col-span-2",
-                                      )}
-                                    >
-                                      <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                                        {row.label}
-                                      </p>
-                                      <p className="mt-1 whitespace-pre-wrap break-words text-sm text-slate-800">
-                                        {row.value}
-                                      </p>
-                                    </div>
-                                  ))}
-                                </div>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      )}
-
                     </div>
                   )}
+                  {inquiryDetailsPanel}
 
                   {/* ── Submit for Approval Button ─────────── */}
                   {shouldShowProjectAndMemberDetails &&

@@ -5253,11 +5253,6 @@ export default function ClientPortalPage() {
                 >
                   {isReferenceSidebarClient ? "Inquiries" : "My Inquiries"}
                 </span>
-                {isReferenceSidebarClient && (
-                  <span className="rounded-full border border-slate-200 bg-slate-50 px-1.5 text-xs text-slate-600">
-                    {allInquiries.length}
-                  </span>
-                )}
               </div>
               {!isReferenceSidebarClient && (
                 <ChevronDown
@@ -5665,7 +5660,7 @@ export default function ClientPortalPage() {
                                         : "text-slate-700",
                                     )}
                                   >
-                                    Project and Member Details
+                                    Project, Member and Inquiry Details
                                   </span>
                                   <ChevronRight
                                     className={cn(

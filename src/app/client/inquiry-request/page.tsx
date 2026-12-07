@@ -924,6 +924,7 @@ export default function QuotationRequestForm() {
                       id="researchOverview"
                       placeholder="Provide a comprehensive description of your research project, objectives, and the specific services you require..."
                       {...register("researchOverview")}
+                      maxLength={6000}
                       className="bg-white/70 border-slate-200 focus:border-[#166FB5] focus:ring-[#166FB5]/20 min-h-[120px] resize-none"
                       rows={5}
                     />
@@ -2049,6 +2050,7 @@ export default function QuotationRequestForm() {
                           id="researchOverview"
                           placeholder="Provide comprehensive details about your research, objectives, and scope of collaboration with PGC Visayas..."
                           {...register("researchOverview")}
+                          maxLength={6000}
                           className="bg-white/70 border-slate-200 focus:border-[#166FB5] focus:ring-[#166FB5]/20 min-h-[140px] resize-none"
                           rows={5}
                         />

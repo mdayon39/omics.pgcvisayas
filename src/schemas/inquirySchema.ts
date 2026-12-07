@@ -38,7 +38,7 @@ export const inquirySchema = z.object({
   // New Service Selection Fields
   species: z.enum(["human", "plant", "animal", "microbe-prokaryote", "microbe-eukaryote", "other"]).optional(),
   otherSpecies: z.string().max(100).optional(), // For "other" species specification
-  researchOverview: z.string().max(3000).optional(), // Brief overview of research, methods, and required services
+  researchOverview: z.string().max(6000).optional(), // Brief overview of research, methods, and required services
   methodologyFileUrl: z.string().optional(), // URL to uploaded methodology/concept note
   sampleCount: z.number().min(1).optional(), // Number of samples
   workflowType: z.enum(["complete-bioinfo", "complete", "individual"]).optional(), // Workflow selection for laboratory services

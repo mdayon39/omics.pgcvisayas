@@ -5060,7 +5060,12 @@ export default function ClientPortalPage() {
           <FileText className="h-4 w-4 text-[#166FB5]" />
         </div>
         <div>
-          <h2 className="text-sm font-bold leading-tight text-slate-800">
+          <h2
+            className={cn(
+              "text-sm font-semibold leading-tight text-slate-800",
+              isReferenceSidebarClient && "text-[13px] font-medium",
+            )}
+          >
             Inquiry Details
           </h2>
           <p
@@ -6678,7 +6683,9 @@ export default function ClientPortalPage() {
                           <div className="flex min-w-0 flex-col">
                             <h2
                               className={cn(
-                                "truncate text-sm font-bold leading-tight text-slate-800",
+                                "truncate text-sm font-semibold leading-tight text-slate-800",
+                                isReferenceSidebarClient &&
+                                  "text-[13px] font-medium",
                               )}
                             >
                               Project
@@ -7051,7 +7058,13 @@ export default function ClientPortalPage() {
                             <Users className="h-4 w-4 text-[#166FB5]" />
                           </div>
                           <div>
-                            <h2 className="text-sm font-bold text-slate-800 leading-tight">
+                            <h2
+                              className={cn(
+                                "text-sm font-semibold leading-tight text-slate-800",
+                                isReferenceSidebarClient &&
+                                  "text-[13px] font-medium",
+                              )}
+                            >
                               Team Members
                             </h2>
                             <p

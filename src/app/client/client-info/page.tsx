@@ -5037,8 +5037,43 @@ export default function ClientPortalPage() {
       ].filter((row) => row.value.trim().length > 0 && row.value !== "—")
     : [];
   const inquiryDetailsPanel = currentInquiry ? (
-    <div className="space-y-3 border-t border-slate-200 pt-4">
-      <h3 className="text-sm font-bold text-slate-800">Inquiry Details</h3>
+    <div
+      className={cn(
+        "space-y-3",
+        isReferenceSidebarClient
+          ? "-mx-4 rounded-xl border border-slate-200 bg-white px-4 py-4 shadow-sm"
+          : "border-t border-slate-200 pt-4",
+      )}
+    >
+      <div
+        className={cn(
+          "flex items-center gap-3",
+          isReferenceSidebarClient && "border-b border-slate-100 pb-3",
+        )}
+      >
+        <div
+          className={cn(
+            "rounded-lg bg-[#166FB5]/10 p-1.5",
+            isReferenceSidebarClient && "hidden",
+          )}
+        >
+          <FileText className="h-4 w-4 text-[#166FB5]" />
+        </div>
+        <div>
+          <h2 className="text-sm font-bold leading-tight text-slate-800">
+            Inquiry Details
+          </h2>
+          <p
+            className={cn(
+              "text-[10px] font-semibold uppercase tracking-wider text-slate-400",
+              isReferenceSidebarClient &&
+                "mt-1 text-[9px] font-normal normal-case tracking-normal text-slate-600",
+            )}
+          >
+            Personal and quotation request details
+          </p>
+        </div>
+      </div>
 
       <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
         <button
@@ -5049,17 +5084,37 @@ export default function ClientPortalPage() {
           className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
           aria-expanded={isProjectInquiryPersonalInfoExpanded}
         >
-          <span className="text-sm font-semibold text-slate-800">
+          <span
+            className={cn(
+              "text-sm font-semibold text-slate-800",
+              isReferenceSidebarClient && "text-[11px]",
+            )}
+          >
             Personal Information
           </span>
           {isProjectInquiryPersonalInfoExpanded ? (
-            <ChevronDown className="h-4 w-4 text-slate-400" />
+            <ChevronDown
+              className={cn(
+                "h-4 w-4 text-slate-400",
+                isReferenceSidebarClient && "text-slate-500",
+              )}
+            />
           ) : (
-            <ChevronRight className="h-4 w-4 text-slate-400" />
+            <ChevronRight
+              className={cn(
+                "h-4 w-4 text-slate-400",
+                isReferenceSidebarClient && "text-slate-500",
+              )}
+            />
           )}
         </button>
         {isProjectInquiryPersonalInfoExpanded && (
-          <div className="grid grid-cols-1 gap-4 border-t border-slate-100 px-4 py-4 sm:grid-cols-2">
+          <div
+            className={cn(
+              "grid grid-cols-1 gap-4 border-t border-slate-100 px-4 py-4 sm:grid-cols-2",
+              isReferenceSidebarClient && "gap-3 pb-4 pt-3",
+            )}
+          >
             {[
               { label: "Full Name", value: currentInquiry.name },
               { label: "Email Address", value: currentInquiry.email },
@@ -5070,10 +5125,20 @@ export default function ClientPortalPage() {
               },
             ].map((field) => (
               <div key={field.label} className="min-w-0">
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                <p
+                  className={cn(
+                    "text-xs font-medium uppercase tracking-wide text-slate-400",
+                    isReferenceSidebarClient && "text-[10px] text-slate-500",
+                  )}
+                >
                   {field.label}
                 </p>
-                <p className="mt-1 break-words text-sm font-medium text-slate-800">
+                <p
+                  className={cn(
+                    "mt-1 break-words text-sm font-medium text-slate-800",
+                    isReferenceSidebarClient && "text-[11px]",
+                  )}
+                >
                   {field.value || "—"}
                 </p>
               </div>
@@ -5093,17 +5158,37 @@ export default function ClientPortalPage() {
           className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
           aria-expanded={isProjectInquiryQuotationDetailsExpanded}
         >
-          <span className="text-sm font-semibold text-slate-800">
+          <span
+            className={cn(
+              "text-sm font-semibold text-slate-800",
+              isReferenceSidebarClient && "text-[11px]",
+            )}
+          >
             Quotation Request Details
           </span>
           {isProjectInquiryQuotationDetailsExpanded ? (
-            <ChevronDown className="h-4 w-4 text-slate-400" />
+            <ChevronDown
+              className={cn(
+                "h-4 w-4 text-slate-400",
+                isReferenceSidebarClient && "text-slate-500",
+              )}
+            />
           ) : (
-            <ChevronRight className="h-4 w-4 text-slate-400" />
+            <ChevronRight
+              className={cn(
+                "h-4 w-4 text-slate-400",
+                isReferenceSidebarClient && "text-slate-500",
+              )}
+            />
           )}
         </button>
         {isProjectInquiryQuotationDetailsExpanded && (
-          <div className="grid grid-cols-1 gap-4 border-t border-slate-100 px-4 py-4 sm:grid-cols-2">
+          <div
+            className={cn(
+              "grid grid-cols-1 gap-4 border-t border-slate-100 px-4 py-4 sm:grid-cols-2",
+              isReferenceSidebarClient && "gap-3 pb-4 pt-3",
+            )}
+          >
             {quotationRequestDetailRows.map((row) => (
               <div
                 key={row.label}
@@ -5112,10 +5197,20 @@ export default function ClientPortalPage() {
                   row.label === "Research Overview" && "sm:col-span-2",
                 )}
               >
-                <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                <p
+                  className={cn(
+                    "text-xs font-medium uppercase tracking-wide text-slate-400",
+                    isReferenceSidebarClient && "text-[10px] text-slate-500",
+                  )}
+                >
                   {row.label}
                 </p>
-                <p className="mt-1 whitespace-pre-wrap break-words text-sm text-slate-800">
+                <p
+                  className={cn(
+                    "mt-1 whitespace-pre-wrap break-words text-sm text-slate-800",
+                    isReferenceSidebarClient && "text-[11px]",
+                  )}
+                >
                   {row.value}
                 </p>
               </div>

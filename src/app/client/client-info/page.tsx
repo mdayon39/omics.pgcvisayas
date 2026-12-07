@@ -5518,6 +5518,7 @@ export default function ClientPortalPage() {
 
                 const handleProjectItemClick = () => {
                   handleSelectProject(project);
+                  void toggleProjectDocs(project);
                 };
 
                 return (

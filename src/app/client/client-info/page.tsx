@@ -3932,8 +3932,7 @@ export default function ClientPortalPage() {
     workflowProjectDocuments?.serviceReports?.some(
       (report) => report.status === "received",
     ) ?? false;
-  const isServiceReportReceived =
-    isServiceReportAvailable && hasClientOpenedServiceReport;
+  const isServiceReportReceived = hasClientOpenedServiceReport;
 
   useEffect(() => {
     if (

@@ -6956,7 +6956,7 @@ export default function ClientPortalPage() {
                       </div>
                     )}
 
-                    {isApprovedClientInquiry &&
+                    {currentInquiry &&
                       (!portalFeatures.hidePersonalInformation ||
                         !portalFeatures.hideQuotationRequestDetails) && (
                         <div className="space-y-3 border-t border-slate-200 pt-4">
@@ -8814,6 +8814,7 @@ export default function ClientPortalPage() {
 
                         {currentInquiry &&
                           currentInquiry.status !== "Approved Client" &&
+                          !shouldShowProjectAndMemberDetails &&
                           !portalFeatures.hideQuotationRequestDetails && (
                           <div
                             className={cn(
@@ -10541,6 +10542,7 @@ export default function ClientPortalPage() {
                         {/* Personal Information of Submitter */}
                         {currentInquiry &&
                           currentInquiry.status !== "Approved Client" &&
+                          !shouldShowProjectAndMemberDetails &&
                           !portalFeatures.hidePersonalInformation && (
                           <div
                             className={cn(

@@ -641,6 +641,7 @@ export default function ClientPortalPage() {
     return new Set(); // Start with all collapsed, let user decide
   });
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const projectWorkspaceRef = useRef<HTMLElement | null>(null);
   const [receivingReportId, setReceivingReportId] = useState<string | null>(
     null,
   );
@@ -3052,6 +3053,9 @@ export default function ClientPortalPage() {
     // Simply update selection state - the useEffect will handle merging all state
     setSelectedProjectPid(project.pid || "");
     setProjectDetails(project);
+    window.requestAnimationFrame(() => {
+      projectWorkspaceRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
     // Reset secondary states that are project-specific
     // projectRequest and approvalStatus will be updated by their respective effects/subscriptions
@@ -3679,9 +3683,8 @@ export default function ClientPortalPage() {
     ? projects.filter((project) => project.inquiryId === inquiryIdParam)
     : [];
   const workflowProjectPid =
-    workflowInquiryProjects.find(
-      (project) => project.pid === selectedProjectPid,
-    )?.pid || workflowInquiryProjects[0]?.pid;
+    projects.find((project) => project.pid === selectedProjectPid)?.pid ||
+    workflowInquiryProjects[0]?.pid;
   const [hasSubmittedOfficialReceipt, setHasSubmittedOfficialReceipt] =
     useState(false);
   const [hasWorkflowSampleForm, setHasWorkflowSampleForm] = useState(false);
@@ -5470,7 +5473,6 @@ export default function ClientPortalPage() {
 
                 const handleProjectItemClick = () => {
                   handleSelectProject(project);
-                  void toggleProjectDocs(project);
                 };
 
                 return (
@@ -6151,6 +6153,7 @@ export default function ClientPortalPage() {
 
         {/* ═════ RIGHT CONTENT ═════ */}
         <main
+          ref={projectWorkspaceRef}
           className={cn(
             "flex-1 overflow-y-auto bg-gradient-to-br from-slate-50/50 to-blue-50/30",
             isReferenceSidebarClient && "bg-slate-100",

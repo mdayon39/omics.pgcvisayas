@@ -63,9 +63,11 @@ type EmailStatus = "Sent" | "Failed" | "Pending";
 type SentEmail = {
   id: string;
   inquiryId: string;
+  projectId: string;
   clientName: string;
   recipient: string;
   sentBy: string;
+  senderEmail: string;
   subject: string;
   category: EmailCategory;
   status: EmailStatus;
@@ -163,6 +165,29 @@ function getSentAt(data: Record<string, any>): Date {
   );
 }
 
+function getProjectId(
+  data: Record<string, any>,
+  monitorEvent?: Record<string, any>,
+): string {
+  const directValue =
+    data.projectId ||
+    data.projectID ||
+    data.projectPid ||
+    data.pid ||
+    data.project?.id ||
+    data.project?.pid;
+  if (typeof directValue === "string" && directValue.trim()) {
+    return directValue.trim();
+  }
+
+  const sourceId =
+    typeof monitorEvent?.sourceId === "string" ? monitorEvent.sourceId : "";
+  const sourceProjectId = sourceId.includes(":")
+    ? sourceId.slice(0, sourceId.indexOf(":")).trim()
+    : sourceId.trim();
+  return sourceProjectId || "";
+}
+
 function getSearchableText(value: unknown, seen = new Set<object>()): string {
   if (value === null || value === undefined) return "";
   if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
@@ -241,6 +266,9 @@ function SentItemsContent() {
   useEffect(() => {
     let clientsByEmailPromise: Promise<Map<string, Record<string, any>>> | null =
       null;
+    let monitorEventsByMailPromise:
+      | Promise<Map<string, Record<string, any>>>
+      | null = null;
     const getClientsByEmail = () => {
       if (!clientsByEmailPromise) {
         clientsByEmailPromise = getDocs(collection(db, "clients"))
@@ -263,6 +291,35 @@ function SentItemsContent() {
           });
       }
       return clientsByEmailPromise;
+    };
+
+    const getMonitorEventsByMail = () => {
+      if (!monitorEventsByMailPromise) {
+        monitorEventsByMailPromise = getDocs(
+          collection(db, "emailMonitoringEvents"),
+        )
+          .then((snapshot) => {
+            const eventsByMail = new Map<string, Record<string, any>>();
+            snapshot.forEach((eventDoc) => {
+              const eventData = eventDoc.data();
+              if (eventData.mailDocumentId) {
+                eventsByMail.set(
+                  String(eventData.mailDocumentId),
+                  eventData,
+                );
+              }
+            });
+            return eventsByMail;
+          })
+          .catch((error) => {
+            console.error(
+              "Failed to load email monitoring metadata for sent items:",
+              error,
+            );
+            return new Map<string, Record<string, any>>();
+          });
+      }
+      return monitorEventsByMailPromise;
     };
 
     const unsubscribe = onSnapshot(
@@ -288,6 +345,7 @@ function SentItemsContent() {
         const records = await Promise.all(
           snapshot.docs.map(async (mailDoc) => {
             const data = mailDoc.data();
+            const monitorEvent = (await getMonitorEventsByMail()).get(mailDoc.id);
             const rawRecipients =
               data.to || data.recipientEmail || data.email || data.recipient;
             const recipients = Array.isArray(rawRecipients)
@@ -337,8 +395,17 @@ function SentItemsContent() {
                 data.senderEmail,
                 data.triggeredByEmail,
                 data.createdByEmail,
+                monitorEvent?.triggeredByEmail,
               ) ||
               "Not recorded";
+            const senderEmail =
+              getKnownClientName(
+                data.senderEmail,
+                data.triggeredByEmail,
+                data.createdByEmail,
+                monitorEvent?.triggeredByEmail,
+              ) || "";
+            const projectId = getProjectId(data, monitorEvent);
             const searchText = getSearchableText({
               ...data,
               message,
@@ -347,14 +414,18 @@ function SentItemsContent() {
               clientName,
               recipient,
               sentBy,
+              senderEmail,
+              projectId,
             }).toLowerCase();
 
             return {
               id: mailDoc.id,
               inquiryId,
+              projectId,
               clientName,
               recipient: recipient || "Unknown recipient",
               sentBy,
+              senderEmail,
               subject,
               category: data.broadcastId
                 ? "Client broadcast"
@@ -707,9 +778,8 @@ function SentItemsContent() {
                 <th className="w-[150px] px-4 py-3">Inquiry ID</th>
                 <th className="w-[200px] px-4 py-3">Client name</th>
                 <th className="w-[220px] px-4 py-3">Recipient</th>
-                {includeBroadcastEmails && (
-                  <th className="w-[200px] px-4 py-3">Sent by</th>
-                )}
+                <th className="w-[200px] px-4 py-3">Sent by (Admin)</th>
+                <th className="w-[150px] px-4 py-3">Project ID</th>
                 <th className="w-[180px] px-4 py-3">Category</th>
                 <th className="px-4 py-3">Subject</th>
                 <th className="w-[150px] px-4 py-3">Status</th>
@@ -720,7 +790,7 @@ function SentItemsContent() {
               {loading ? (
                 <tr>
                   <td
-                    colSpan={isSuperadmin ? 10 : 9}
+                    colSpan={isSuperadmin ? 11 : 10}
                     className="h-32 text-center"
                   >
                     <RefreshCw className="mr-2 inline h-4 w-4 animate-spin" />
@@ -730,7 +800,7 @@ function SentItemsContent() {
               ) : filteredEmails.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={isSuperadmin ? 10 : 9}
+                    colSpan={isSuperadmin ? 11 : 10}
                     className="h-32 text-center text-muted-foreground"
                   >
                     <Mail className="mr-2 inline h-4 w-4" />
@@ -816,14 +886,28 @@ function SentItemsContent() {
                         <span className="truncate">{email.recipient}</span>
                       </div>
                     </td>
-                    {includeBroadcastEmails && (
-                      <td
-                        className="truncate px-4 py-3 text-xs"
-                        title={email.sentBy}
-                      >
-                        {email.sentBy}
-                      </td>
-                    )}
+                    <td
+                      className="truncate px-4 py-3 text-xs"
+                      title={email.senderEmail || email.sentBy}
+                    >
+                      {email.senderEmail || email.sentBy}
+                    </td>
+                    <td className="px-4 py-3 font-mono text-xs">
+                      <div className="flex min-w-0 items-center gap-1.5">
+                        {email.projectId && (
+                          <button
+                            type="button"
+                            onClick={() => handleCopy(email.projectId, "Project ID")}
+                            aria-label={`Copy project ID ${email.projectId}`}
+                            title="Copy project ID"
+                            className="shrink-0 rounded p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-[#166FB5]"
+                          >
+                            <Copy className="h-3.5 w-3.5" />
+                          </button>
+                        )}
+                        <span className="truncate">{email.projectId || "—"}</span>
+                      </div>
+                    </td>
                     <td className="truncate px-4 py-3" title={email.category}>
                       <Badge variant="outline" className="max-w-full truncate">
                         {email.category}
@@ -893,7 +977,10 @@ function SentItemsContent() {
             <DialogDescription>
               To: {viewingEmail?.recipient || "Unknown recipient"}
               {" | Sent by: "}
-              {viewingEmail?.sentBy || "Not recorded"}
+              {viewingEmail?.senderEmail || viewingEmail?.sentBy || "Not recorded"}
+              {viewingEmail?.projectId
+                ? ` | Project ID: ${viewingEmail.projectId}`
+                : ""}
               {viewingEmail ? ` | ${formatDate(viewingEmail.sentAt)}` : ""}
             </DialogDescription>
           </DialogHeader>

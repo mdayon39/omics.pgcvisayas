@@ -347,8 +347,6 @@ Philippine Genome Center Visayas`.trim();
         try {
           const mailDocument = await addDoc(collection(db, "mail"), {
             to: [clientEmail],
-            senderName: adminInfo?.name || "Admin",
-            senderEmail: adminInfo?.email || "",
             projectId,
             inquiryId:
               linkedInquiries.find((inquiry) => inquiry.email === clientEmail)?.id ||

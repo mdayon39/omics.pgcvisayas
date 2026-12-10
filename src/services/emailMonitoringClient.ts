@@ -19,8 +19,6 @@ export async function beginEmailMonitorEvent(
       recipient,
       sourceId,
       triggeredByUid: auth.currentUser?.uid || "",
-      triggeredByEmail: auth.currentUser?.email || "",
-      triggeredByName: auth.currentUser?.displayName || "",
       triggeredAt: serverTimestamp(),
       queueStatus: "queueing",
     });

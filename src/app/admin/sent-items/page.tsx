@@ -67,7 +67,6 @@ type SentEmail = {
   clientName: string;
   recipient: string;
   sentBy: string;
-  senderEmail: string;
   subject: string;
   category: EmailCategory;
   status: EmailStatus;
@@ -398,13 +397,6 @@ function SentItemsContent() {
                 monitorEvent?.triggeredByEmail,
               ) ||
               "Not recorded";
-            const senderEmail =
-              getKnownClientName(
-                data.senderEmail,
-                data.triggeredByEmail,
-                data.createdByEmail,
-                monitorEvent?.triggeredByEmail,
-              ) || "";
             const projectId = getProjectId(data, monitorEvent);
             const searchText = getSearchableText({
               ...data,
@@ -414,7 +406,6 @@ function SentItemsContent() {
               clientName,
               recipient,
               sentBy,
-              senderEmail,
               projectId,
             }).toLowerCase();
 
@@ -425,7 +416,6 @@ function SentItemsContent() {
               clientName,
               recipient: recipient || "Unknown recipient",
               sentBy,
-              senderEmail,
               subject,
               category: data.broadcastId
                 ? "Client broadcast"
@@ -778,7 +768,9 @@ function SentItemsContent() {
                 <th className="w-[150px] px-4 py-3">Inquiry ID</th>
                 <th className="w-[200px] px-4 py-3">Client name</th>
                 <th className="w-[220px] px-4 py-3">Recipient</th>
-                <th className="w-[200px] px-4 py-3">Sent by (Admin)</th>
+                {includeBroadcastEmails && (
+                  <th className="w-[200px] px-4 py-3">Sent by</th>
+                )}
                 <th className="w-[150px] px-4 py-3">Project ID</th>
                 <th className="w-[180px] px-4 py-3">Category</th>
                 <th className="px-4 py-3">Subject</th>
@@ -790,7 +782,15 @@ function SentItemsContent() {
               {loading ? (
                 <tr>
                   <td
-                    colSpan={isSuperadmin ? 11 : 10}
+                    colSpan={
+                      isSuperadmin
+                        ? includeBroadcastEmails
+                          ? 11
+                          : 10
+                        : includeBroadcastEmails
+                          ? 10
+                          : 9
+                    }
                     className="h-32 text-center"
                   >
                     <RefreshCw className="mr-2 inline h-4 w-4 animate-spin" />
@@ -800,7 +800,15 @@ function SentItemsContent() {
               ) : filteredEmails.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={isSuperadmin ? 11 : 10}
+                    colSpan={
+                      isSuperadmin
+                        ? includeBroadcastEmails
+                          ? 11
+                          : 10
+                        : includeBroadcastEmails
+                          ? 10
+                          : 9
+                    }
                     className="h-32 text-center text-muted-foreground"
                   >
                     <Mail className="mr-2 inline h-4 w-4" />
@@ -886,12 +894,14 @@ function SentItemsContent() {
                         <span className="truncate">{email.recipient}</span>
                       </div>
                     </td>
-                    <td
-                      className="truncate px-4 py-3 text-xs"
-                      title={email.senderEmail || email.sentBy}
-                    >
-                      {email.senderEmail || email.sentBy}
-                    </td>
+                    {includeBroadcastEmails && (
+                      <td
+                        className="truncate px-4 py-3 text-xs"
+                        title={email.sentBy}
+                      >
+                        {email.sentBy}
+                      </td>
+                    )}
                     <td className="px-4 py-3 font-mono text-xs">
                       <div className="flex min-w-0 items-center gap-1.5">
                         {email.projectId && (
@@ -977,7 +987,7 @@ function SentItemsContent() {
             <DialogDescription>
               To: {viewingEmail?.recipient || "Unknown recipient"}
               {" | Sent by: "}
-              {viewingEmail?.senderEmail || viewingEmail?.sentBy || "Not recorded"}
+              {viewingEmail?.sentBy || "Not recorded"}
               {viewingEmail?.projectId
                 ? ` | Project ID: ${viewingEmail.projectId}`
                 : ""}

@@ -677,6 +677,7 @@ export default function ClientPortalPage() {
     if (typeof window === "undefined") return null;
     return localStorage.getItem("activeDocPanel");
   });
+  const pendingSampleFormDefaultProjectRef = useRef<string | null>(null);
   const autoOpenedSampleFormProjectsRef = useRef(new Set<string>());
   const autoOpenedUploadedSampleFormProjectsRef = useRef(new Set<string>());
   const autoOpenedChargeSlipStatesRef = useRef(new Set<string>());
@@ -4262,6 +4263,45 @@ export default function ClientPortalPage() {
     hasUploadedServiceReport,
     isReferenceSidebarClient,
     loadProjectDocuments,
+    projects,
+    workflowProjectPid,
+  ]);
+
+  useEffect(() => {
+    if (
+      !workflowProjectPid ||
+      workflowProjectPid === "DRAFT" ||
+      workflowProjectPid.startsWith("PENDING-") ||
+      !portalFeatures.sampleForms ||
+      !hasSubmittedProjectAndMemberDetails ||
+      isSampleInformationSubmitted ||
+      isChargeSlipReceived ||
+      hasUploadedServiceReport ||
+      isServiceReportReceived ||
+      pendingSampleFormDefaultProjectRef.current === workflowProjectPid
+    ) {
+      return;
+    }
+
+    const currentProject = projects.find(
+      (project) => project.pid === workflowProjectPid,
+    );
+    if (!currentProject) return;
+
+    pendingSampleFormDefaultProjectRef.current = workflowProjectPid;
+    setSelectedProjectPid(workflowProjectPid);
+    setProjectDetails(currentProject);
+    setExpandedProjectDocs(new Set([workflowProjectPid]));
+    setActiveDocPanel(`${workflowProjectPid}:sampleForm`);
+    void loadProjectDocuments(currentProject);
+  }, [
+    hasSubmittedProjectAndMemberDetails,
+    hasUploadedServiceReport,
+    isChargeSlipReceived,
+    isSampleInformationSubmitted,
+    isServiceReportReceived,
+    loadProjectDocuments,
+    portalFeatures.sampleForms,
     projects,
     workflowProjectPid,
   ]);

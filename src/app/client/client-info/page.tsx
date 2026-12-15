@@ -678,6 +678,7 @@ export default function ClientPortalPage() {
     return localStorage.getItem("activeDocPanel");
   });
   const pendingSampleFormDefaultProjectRef = useRef<string | null>(null);
+  const timelineDefaultProjectRef = useRef<string | null>(null);
   const autoOpenedSampleFormProjectsRef = useRef(new Set<string>());
   const autoOpenedUploadedSampleFormProjectsRef = useRef(new Set<string>());
   const autoOpenedChargeSlipStatesRef = useRef(new Set<string>());
@@ -4118,6 +4119,53 @@ export default function ClientPortalPage() {
     hasUploadedServiceReport &&
     hasSubmittedOfficialReceipt &&
     !isServiceReportAvailable;
+
+  useEffect(() => {
+    if (
+      !workflowProjectPid ||
+      workflowProjectPid === "DRAFT" ||
+      workflowProjectPid.startsWith("PENDING-")
+    ) {
+      return;
+    }
+
+    const currentProject = projects.find(
+      (project) => project.pid === workflowProjectPid,
+    );
+    if (!currentProject) return;
+
+    const currentStep = clientWorkflowSteps.find((step) => !step.complete);
+    const panelByStatus: Record<string, string> = {
+      "Submit Inquiry": "projectMembers",
+      "Receive Quotation": "quotations",
+      "Proceed with Service": "quotations",
+      "Submit Project & Team for Approval": "projectMembers",
+      "Submit Sample Information": "sampleForm",
+      "Receive Charge Slip": "chargeSlips",
+      "Submit Official Receipt": "chargeSlips",
+      "Receive Service Report": "serviceReports",
+    };
+    const panelSection = currentStep
+      ? panelByStatus[currentStep.pendingLabel]
+      : null;
+    if (!panelSection) return;
+
+    const stateKey = `${workflowProjectPid}:${panelSection}`;
+    if (timelineDefaultProjectRef.current === stateKey) return;
+
+    timelineDefaultProjectRef.current = stateKey;
+    setSelectedProjectPid(workflowProjectPid);
+    setProjectDetails(currentProject);
+    setExpandedProjectDocs(new Set([workflowProjectPid]));
+    setExpandedDocSections(new Set([stateKey]));
+    setActiveDocPanel(stateKey);
+    void loadProjectDocuments(currentProject);
+  }, [
+    clientWorkflowSteps,
+    loadProjectDocuments,
+    projects,
+    workflowProjectPid,
+  ]);
 
   useEffect(() => {
     if (

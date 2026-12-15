@@ -4145,6 +4145,7 @@ export default function ClientPortalPage() {
       !workflowProjectPid ||
       !isProjectAndTeamApproved ||
       !areProjectAndClientIdsAvailable ||
+      !isChargeSlipReceived ||
       hasUploadedServiceReport ||
       !stateKey ||
       autoOpenedChargeSlipStatesRef.current.has(stateKey)
@@ -4166,6 +4167,7 @@ export default function ClientPortalPage() {
   }, [
     areProjectAndClientIdsAvailable,
     hasUploadedServiceReport,
+    isChargeSlipReceived,
     isProjectAndTeamApproved,
     loadProjectDocuments,
     projects,

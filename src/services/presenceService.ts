@@ -3,8 +3,9 @@
  *
  * Firestore-backed user presence system.
  * - Each user publishes their online/offline status + last-seen timestamp.
- * - A 30-second heartbeat keeps the doc fresh; stale docs (>2 min old) are
- *   treated as offline for safety.
+ * - A 30-second heartbeat keeps visible sessions fresh; hidden tabs stop
+ *   updating last-seen so inactivity-based chat email reminders can work.
+ * - Stale docs (>2 min old) are treated as offline for safety.
  * - Works for both admin UIDs (keyed by email) and client sessions (keyed by
  *   "client_{inquiryId}").
  */
@@ -48,17 +49,20 @@ export function startPresence(
   const key = toPresenceKey(id);
   const ref = doc(db, "presence", key);
 
-  const setOnline = () =>
+  const setOnline = () => {
+    if (document.hidden) return;
     setDoc(ref, { isOnline: true, lastSeen: serverTimestamp(), role }, { merge: true }).catch(
       () => {},
     );
+  };
 
   const setOffline = () =>
     setDoc(ref, { isOnline: false, lastSeen: serverTimestamp(), role }, { merge: true }).catch(
       () => {},
     );
 
-  setOnline();
+  if (document.hidden) setOffline();
+  else setOnline();
 
   const heartbeat = setInterval(setOnline, HEARTBEAT_MS);
 

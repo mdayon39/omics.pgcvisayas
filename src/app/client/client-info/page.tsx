@@ -4077,6 +4077,9 @@ export default function ClientPortalPage() {
         step.completedLabel === "Sample Information Submitted" ||
         step.completedLabel === "Sample Information Acknowledged",
     )?.complete ?? false;
+  const isSubmitSampleInformationStatus =
+    clientWorkflowSteps.find((step) => !step.complete)?.pendingLabel ===
+    "Submit Sample Information";
   const isChargeSlipReceived =
     clientWorkflowSteps.find(
       (step) => step.completedLabel === "Charge Slip Received",
@@ -4274,12 +4277,17 @@ export default function ClientPortalPage() {
       workflowProjectPid.startsWith("PENDING-") ||
       !portalFeatures.sampleForms ||
       !hasSubmittedProjectAndMemberDetails ||
-      isSampleInformationSubmitted ||
-      isChargeSlipReceived ||
+      !isSubmitSampleInformationStatus ||
       hasUploadedServiceReport ||
       isServiceReportReceived ||
       pendingSampleFormDefaultProjectRef.current === workflowProjectPid
     ) {
+      if (
+        !isSubmitSampleInformationStatus &&
+        pendingSampleFormDefaultProjectRef.current
+      ) {
+        pendingSampleFormDefaultProjectRef.current = null;
+      }
       return;
     }
 
@@ -4297,8 +4305,7 @@ export default function ClientPortalPage() {
   }, [
     hasSubmittedProjectAndMemberDetails,
     hasUploadedServiceReport,
-    isChargeSlipReceived,
-    isSampleInformationSubmitted,
+    isSubmitSampleInformationStatus,
     isServiceReportReceived,
     loadProjectDocuments,
     portalFeatures.sampleForms,

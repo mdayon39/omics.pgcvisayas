@@ -84,34 +84,57 @@ async function triggerChatEmailNotification(
     throw new Error("An authenticated admin is required to send a chat email.");
   }
 
-  const idToken = await currentUser.getIdToken();
-  const response = await fetch("/api/chat/notify-first-admin", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${idToken}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ threadId, adminName }),
-  });
-  const result = (await response.json()) as {
-    error?: string;
-    details?: string;
-    queued?: boolean;
-  };
-  if (!response.ok) {
+  let response: Response;
+  try {
+    const idToken = await currentUser.getIdToken();
+    response = await fetch("/api/chat/notify-first-admin", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${idToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ threadId, adminName }),
+    });
+  } catch (requestError) {
     try {
       await queueFirstAdminChatEmailFromClient(threadId, adminName);
       return;
     } catch (fallbackError) {
       console.error("Client-side chat email fallback failed:", fallbackError);
-      const message = result.error || "Failed to queue chat notification email.";
-      const serverDetails = result.details
-        ? ` Server: ${result.details}.`
-        : "";
+      const requestDetails =
+        requestError instanceof Error ? ` Server: ${requestError.message}.` : "";
       const fallbackDetails =
-        fallbackError instanceof Error ? ` Fallback: ${fallbackError.message}` : "";
-      throw new Error(`${message}.${serverDetails}${fallbackDetails}`);
+        fallbackError instanceof Error
+          ? ` Fallback: ${fallbackError.message}`
+          : "";
+      throw new Error(
+        `Failed to reach the chat notification service.${requestDetails}${fallbackDetails}`,
+      );
     }
+  }
+
+  if (response.ok) return;
+
+  let result: { error?: string; details?: string; queued?: boolean } = {};
+  try {
+    result = (await response.json()) as typeof result;
+  } catch (parseError) {
+    console.error(
+      "Could not read chat notification service response:",
+      parseError,
+    );
+  }
+
+  try {
+    await queueFirstAdminChatEmailFromClient(threadId, adminName);
+    return;
+  } catch (fallbackError) {
+    console.error("Client-side chat email fallback failed:", fallbackError);
+    const message = result.error || "Failed to queue chat notification email.";
+    const serverDetails = result.details ? ` Server: ${result.details}.` : "";
+    const fallbackDetails =
+      fallbackError instanceof Error ? ` Fallback: ${fallbackError.message}` : "";
+    throw new Error(`${message}.${serverDetails}${fallbackDetails}`);
   }
 }
 

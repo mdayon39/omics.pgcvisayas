@@ -1504,18 +1504,31 @@ export default function ClientPortalPage() {
     // Determine currently selected project details
     let selectedDetails: ProjectDetails | null = null;
 
-    // 1. Priority to existing state selection (from sidebar click)
-    if (selectedProjectPid) {
+    // 1. On login or refresh, prioritize the project linked to the active inquiry.
+    // This prevents stale local-storage project/panel selection from reopening
+    // a previous project or overwriting the current workflow view.
+    if (
+      isInProgressReferenceClient &&
+      !userWantsWorkspaceRef.current &&
+      !userSelectedInquiryRef.current
+    ) {
+      selectedDetails =
+        allProjects.find((project) => project.inquiryId === inquiryIdParam) ||
+        null;
+    }
+
+    // 2. After login defaulting, preserve an explicit sidebar selection.
+    if (!selectedDetails && selectedProjectPid) {
       selectedDetails =
         allProjects.find((p) => p.pid === selectedProjectPid) || null;
     }
 
-    // 2. Next Priority to PID from URL Param — skip if user explicitly chose an inquiry
+    // 3. Next Priority to PID from URL Param — skip if user explicitly chose an inquiry
     if (!selectedDetails && pidParam && !userWantsWorkspaceRef.current) {
       selectedDetails = allProjects.find((p) => p.pid === pidParam) || null;
     }
 
-    // 3. Next Priority to Current Project Request ID — skip if user explicitly chose an inquiry
+    // 4. Next Priority to Current Project Request ID — skip if user explicitly chose an inquiry
     if (
       !selectedDetails &&
       currentProjectRequestId &&
@@ -4302,6 +4315,7 @@ export default function ClientPortalPage() {
     setSelectedProjectPid(workflowProjectPid);
     setProjectDetails(currentProject);
     setExpandedProjectDocs(new Set([workflowProjectPid]));
+    setExpandedDocSections(new Set([`${workflowProjectPid}:sampleForm`]));
     setActiveDocPanel(`${workflowProjectPid}:sampleForm`);
     void loadProjectDocuments(currentProject);
   }, [
